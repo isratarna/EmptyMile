@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/SDG-9%20%C2%B7%2012%20%C2%B7%2013-3a86ff?style=for-the-badge" alt="SDG 9, 12, 13"/>
 </p>
 <p>
-  <img src="https://img.shields.io/badge/Python-FastAPI-009688?logo=fastapi&logoColor=white" alt="Python FastAPI"/>
+  <img src="https://img.shields.io/badge/Python-Django-092E20?logo=django&logoColor=white" alt="Python + Django"/>
   <img src="https://img.shields.io/badge/PostgreSQL-JSONB-4169E1?logo=postgresql&logoColor=white" alt="PostgreSQL"/>
   <img src="https://img.shields.io/badge/React-PWA-61DAFB?logo=react&logoColor=black" alt="React PWA"/>
   <img src="https://img.shields.io/badge/Three.js-3D%20loading%20view-000000?logo=threedotjs&logoColor=white" alt="Three.js"/>
@@ -63,7 +63,7 @@ pie showData
 | How trucks are hired | Contracts, forwarders | **Broker-dominated** |
 | Departure reliability | Poor (port queues) | Better (one road, one bridge) |
 
-> ⚠️ No published source measures empty trips per corridor. This is inferred and must be checked with field interviews first.
+> ⚠️ No published source measures empty trips per corridor. This is inferred from reports and will be checked roughly through interviews with shippers and truck drivers.
 
 </details>
 
@@ -239,7 +239,7 @@ xychart-beta
     line [10.0, 16.3, 25.3, 35.1]
 ```
 
-> Sizes are rough. Real trucks at Gabtoli and Aminbazar will be measured before the final runs.
+> Sizes are rough. They will be checked against published truck specs before the final runs.
 
 ---
 
@@ -274,7 +274,7 @@ flowchart LR
     subgraph Clients["📱 Clients (React PWA, Bangla first)"]
         SH[Shipper] ~~~ OW[Owner] ~~~ DR[Driver] ~~~ HO[Hub operator] ~~~ AD[Admin]
     end
-    Clients --> API["🐍 Python + FastAPI"]
+    Clients --> API["🐍 Python + Django<br/>REST Framework"]
     API --> DB[("🐘 PostgreSQL<br/>row locks + JSONB plans")]
     API --> PACK["📦 Packing module<br/>py3dbp + layered wrapper<br/>+ balance check"]
     API --> OSRM["🛣️ OSRM<br/>Bangladesh OSM (Geofabrik)"]
@@ -284,7 +284,7 @@ flowchart LR
 
 | Part | Choice | Why |
 |---|---|---|
-| Backend | Python + FastAPI (one service) | Same language as the packer, so packing runs in-process with no extra service |
+| Backend | Python + Django + Django REST Framework (one service) | Ready-made login, accounts and admin panel; same language as the packer, so packing runs in-process with no extra service |
 | Packing | py3dbp + layered wrapper + balance check, inside the backend | py3dbp is Python; our work is the drop-order layer |
 | Routing | OSRM + Bangladesh OpenStreetMap | Free, self-hosted road distances |
 | Database | PostgreSQL (PostGIS for tracking, stretch) | Row locks stop double-booking space; JSONB stores plans |
@@ -324,9 +324,9 @@ flowchart LR
 ```mermaid
 timeline
     title Empty-Mile roadmap
-    Field work : 10+ shipper interviews (Islampur, Chawkbazar, Mitford, Savar/Gazipur)
-               : 5+ truck owner interviews at Gabtoli and Aminbazar
-               : Measure 3–4 real trucks, confirm hubs and DMP truck hours
+    Interviews : 3–5 shippers (online sellers, shop owners) by phone or in person
+               : 1–2 truck drivers by phone
+               : Check hubs on maps and DMP truck hours from news
     MVP : Accounts and verification for all 5 roles
         : Return trips, bookings, D0 + 10 hubs
         : Combined acceptance check, load once at D0

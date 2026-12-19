@@ -30,7 +30,7 @@
 
 Rajshahi Division has 8 districts: Bogura, Sirajganj, Rajshahi, Natore, Pabna, Naogaon, Joypurhat and Chapainawabganj. Bogura and Sirajganj are among the country's top 10 freight-generating districts, and Bogura's Mahasthan market alone ships about 200 truckloads a day to Dhaka at peak season.
 
-> **Check this first, with field data.** No published source measures empty trips per corridor; the table above is inferred from secondary sources (Section 12). Before building, interview truck owners at the Gabtoli and Aminbazar truck stands (Section 10).
+> **Check this first, with field data.** No published source measures empty trips per corridor; the table above is inferred from secondary sources (Section 12). Before building, check it with short interviews with shippers and, where possible, truck drivers by phone (Section 10).
 
 ---
 
@@ -232,7 +232,7 @@ Compare three ways of matching shipments on the same test data:
 | Large open truck | 5.5 × 2.3 × 2.0 | ~7.5 t |
 | Covered van | 6.1 × 2.4 × 2.4 | ~8–10 t |
 
-> These sizes are rough. Measure real trucks at Gabtoli and Aminbazar before the final runs.
+> These sizes are rough. Check them against published truck specs, and ask the drivers we interview, before the final runs.
 
 ---
 
@@ -240,7 +240,7 @@ Compare three ways of matching shipments on the same test data:
 
 | Part | Choice | Why |
 |---|---|---|
-| Backend | Python + FastAPI (one service) | Same language as the packer, so packing runs in-process with no extra service |
+| Backend | Python + Django + Django REST Framework (one service) | Ready-made login, accounts and admin panel; same language as the packer, so packing runs in-process with no extra service |
 | Packing | py3dbp + our layered wrapper + balance check, inside the backend | py3dbp is Python; our work is the drop-order layer |
 | Routing | OSRM with the Bangladesh OpenStreetMap data (Geofabrik) | Free, self-hosted road distances and paths |
 | Database | PostgreSQL (add PostGIS only for live tracking, a stretch goal) | Row locks stop two bookings taking the same space; JSONB stores packing plans |
@@ -284,19 +284,33 @@ Compare three ways of matching shipments on the same test data:
 - **Brokers are well established.** They have strong ties to unions and associations and influence prices (World Bank, 2019). Adoption depends on clearly lower prices and clear liability, which this project assumes but does not prove.
 - **Side-trip hubs get slower service.** Pabna, Naogaon and Sirajganj town are served only when a truck heads near them or the payout covers the extra km.
 - **Bangabandhu Bridge** tolls and jams add cost and delay; they are included in the extra-cost calculation but vary.
-- **Which leg runs empty** is inferred, not measured, until the field interviews are done (Section 1.1).
+- **Which leg runs empty** is inferred from reports, not measured; our few driver interviews can only check it roughly (Section 1.1).
 - **Results come from simulation** with generated test data, not real operations.
 
 ---
 
-## 10. Field work before building
+## 10. Stakeholder interviews before building
 
-1. Interview 10+ Dhaka shippers (Islampur, Chawkbazar, Mitford, Savar/Gazipur factories) who send goods to Rajshahi Division: what they send, how much, how often, to which districts, what they pay now, what goes wrong.
-2. Interview 5+ truck owners or drivers at Gabtoli and Aminbazar: how often they return empty to each district, how return loads are found today, what payout is worth a stop or a side trip.
-3. Measure 3–4 real trucks' inside size and payload.
-4. Confirm hub locations and DMP truck-hour rules.
+1. Interview 3–5 shippers who send goods from Dhaka to Rajshahi Division: online (Facebook) sellers, shop owners or wholesalers we reach through family and friends. By phone, Messenger or in person.
+2. Interview 1–2 truck drivers or owners by phone, through people we know.
+3. Optional: a short Google Form shared in online seller groups.
+4. Check hub locations on maps, and DMP truck-entry hours from news.
 
-Use the answers to adjust the test data (Section 6) and the hub list (Section 2.1).
+Truck-side facts (how many trips run empty) come from the World Bank (2019) and news reports; the report says so.
+
+**Questions for shippers**
+- What do you send to Rajshahi Division, how much (kg) and how often?
+- How do you send it now (courier, broker, whole truck) and what does it cost?
+- What goes wrong: refused goods, damage, delays, no tracking?
+- Would you drop goods at a hub in Gabtoli and pay by bKash for a lower fixed price?
+
+**Questions for drivers or owners**
+- How often do you go back from Dhaka empty or half-empty, and to which districts?
+- How do you find return loads today (broker, phone, waiting at the stand)?
+- What payout makes an extra stop or a short side trip worth it?
+- Would you post your return trip on an app?
+
+Record the answers in a table (who, role, key answers, which requirement it confirmed or changed). Use them to adjust the test data (Section 6) and the hub list (Section 2.1).
 
 ---
 
