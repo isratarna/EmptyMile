@@ -1,0 +1,13 @@
+name: No Claude co-author
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Reject Claude co-author trailers
+        run: |
+          if git log --format=%B | grep -qiE '^co-authored-by:.*(claude|anthropic)'; then
+            echo "::error::Claude co-author trailer found. Not allowed in this repo."; exit 1
+          fi

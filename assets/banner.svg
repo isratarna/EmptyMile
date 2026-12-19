@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-label="Empty-Mile: shared space on returning trucks, Dhaka to Rajshahi Division">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1026"/>
+      <stop offset="0.6" stop-color="#1b2a5c"/>
+      <stop offset="1" stop-color="#f08a4b"/>
+    </linearGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffd166"/>
+      <stop offset="1" stop-color="#06d6a0"/>
+    </linearGradient>
+    <style>
+      .t{font-family:'Segoe UI',Helvetica,Arial,sans-serif}
+      .dash{stroke-dasharray:28 22;animation:road 1.2s linear infinite}
+      @keyframes road{to{stroke-dashoffset:-50}}
+      .truck{animation:drive 9s linear infinite}
+      @keyframes drive{0%{transform:translateX(-260px)}100%{transform:translateX(1260px)}}
+      .bob{animation:bob .35s ease-in-out infinite alternate}
+      @keyframes bob{to{transform:translateY(-2px)}}
+      .star{animation:tw 3s ease-in-out infinite}
+      @keyframes tw{50%{opacity:.2}}
+      .hub{animation:pulse 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+      @keyframes pulse{50%{transform:scale(1.6);opacity:.5}}
+      .fade{animation:fade 1.4s ease-out both}
+      @keyframes fade{from{opacity:0;transform:translateY(12px)}}
+    </style>
+  </defs>
+  <rect width="1200" height="340" fill="url(#sky)"/>
+  <g fill="#fff">
+    <circle class="star" cx="80" cy="40" r="1.5"/><circle class="star" cx="260" cy="70" r="1" style="animation-delay:.6s"/>
+    <circle class="star" cx="430" cy="30" r="1.5" style="animation-delay:1.2s"/><circle class="star" cx="760" cy="55" r="1"/>
+    <circle class="star" cx="940" cy="25" r="1.5" style="animation-delay:.9s"/><circle class="star" cx="1120" cy="65" r="1" style="animation-delay:1.8s"/>
+  </g>
+  <circle cx="1040" cy="225" r="46" fill="#ffb26b" opacity=".85"/>
+  <path d="M0 250 L120 205 L230 240 L360 195 L500 245 L640 200 L780 240 L920 210 L1060 245 L1200 215 L1200 260 L0 260Z" fill="#14203f" opacity=".85"/>
+  <g class="fade">
+    <text class="t" x="600" y="100" text-anchor="middle" font-size="68" font-weight="800" fill="url(#title)">Empty-Mile</text>
+    <text class="t" x="600" y="140" text-anchor="middle" font-size="22" fill="#e8ecff">Shared space on returning trucks · Dhaka → Rajshahi Division</text>
+  </g>
+  <rect y="255" width="1200" height="85" fill="#22252b"/>
+  <line x1="0" y1="298" x2="1200" y2="298" stroke="#ffd166" stroke-width="4" class="dash"/>
+  <g class="t" font-size="13" fill="#cfd6ff" text-anchor="middle">
+    <g fill="#06d6a0"><circle class="hub" cx="90" cy="275" r="5"/><circle class="hub" cx="330" cy="275" r="5" style="animation-delay:.4s"/><circle class="hub" cx="570" cy="275" r="5" style="animation-delay:.8s"/><circle class="hub" cx="810" cy="275" r="5" style="animation-delay:1.2s"/><circle class="hub" cx="1080" cy="275" r="5" style="animation-delay:1.6s"/></g>
+    <text x="90" y="330">Dhaka · D0</text><text x="330" y="330">Tangail</text><text x="570" y="330">Bangabandhu Bridge</text><text x="810" y="330">Hatikumrul</text><text x="1080" y="330">Rajshahi</text>
+  </g>
+  <g class="truck">
+    <g class="bob">
+      <rect x="0" y="228" width="150" height="62" rx="4" fill="#3a86ff"/>
+      <rect x="6" y="250" width="30" height="34" fill="#ffd166"/><rect x="38" y="262" width="26" height="22" fill="#ef476f"/>
+      <rect x="66" y="256" width="34" height="28" fill="#06d6a0"/><rect x="102" y="266" width="22" height="18" fill="#8338ec"/>
+      <path d="M150 244 h40 l22 24 v22 h-62z" fill="#1d4ed8"/>
+      <path d="M156 250 h30 l15 17 h-45z" fill="#bde0fe"/>
+    </g>
+    <circle cx="36" cy="292" r="13" fill="#111"/><circle cx="36" cy="292" r="5" fill="#999"/>
+    <circle cx="180" cy="292" r="13" fill="#111"/><circle cx="180" cy="292" r="5" fill="#999"/>
+  </g>
+</svg>

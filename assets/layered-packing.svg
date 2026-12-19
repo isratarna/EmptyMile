@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330" role="img" aria-label="Animation: truck bed filled in layers from the front wall to the door, last stop first">
+  <style>
+    .t{font-family:'Segoe UI',Helvetica,Arial,sans-serif}
+    .L{opacity:0;animation-duration:12s;animation-iteration-count:infinite;animation-timing-function:ease-out}
+    .l1{animation-name:a1}.l2{animation-name:a2}.l3{animation-name:a3}.l4{animation-name:a4}
+    @keyframes a1{0%{opacity:0;transform:translateX(560px)}10%,70%{opacity:1;transform:none}75%,100%{opacity:0}}
+    @keyframes a2{0%,10%{opacity:0;transform:translateX(440px)}20%,70%{opacity:1;transform:none}75%,100%{opacity:0}}
+    @keyframes a3{0%,20%{opacity:0;transform:translateX(320px)}30%,70%{opacity:1;transform:none}75%,100%{opacity:0}}
+    @keyframes a4{0%,30%{opacity:0;transform:translateX(200px)}40%,70%{opacity:1;transform:none}75%,100%{opacity:0}}
+    .ok{opacity:0;animation:ok 12s infinite}
+    @keyframes ok{0%,42%{opacity:0}48%,70%{opacity:1}75%,100%{opacity:0}}
+  </style>
+  <rect width="900" height="330" rx="14" fill="#0d1117"/>
+  <text class="t" x="450" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#e6edf3">Layered packing: last stop goes in first</text>
+  <text class="t" x="450" y="56" text-anchor="middle" font-size="13" fill="#8b949e">Example trip: D0 → Tangail → Sirajganj → Natore → Rajshahi</text>
+  <!-- truck bed: front wall left, door right -->
+  <rect x="90" y="80" width="600" height="180" fill="#161b22" stroke="#30363d" stroke-width="3"/>
+  <rect x="80" y="80" width="10" height="180" fill="#8b949e"/>
+  <text class="t" x="70" y="175" text-anchor="end" font-size="12" fill="#8b949e">front</text>
+  <text class="t" x="70" y="190" text-anchor="end" font-size="12" fill="#8b949e">wall</text>
+  <line x1="690" y1="80" x2="690" y2="260" stroke="#f0883e" stroke-width="4" stroke-dasharray="8 6"/>
+  <text class="t" x="700" y="175" font-size="12" fill="#f0883e">door</text>
+  <g class="L l1"><rect x="94" y="84" width="176" height="172" rx="6" fill="#8338ec"/><text class="t" x="182" y="165" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Rajshahi</text><text class="t" x="182" y="185" text-anchor="middle" font-size="12" fill="#e9d8fd">stop 4 · loaded 1st</text></g>
+  <g class="L l2"><rect x="274" y="84" width="140" height="172" rx="6" fill="#3a86ff"/><text class="t" x="344" y="165" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Natore</text><text class="t" x="344" y="185" text-anchor="middle" font-size="12" fill="#dbeafe">stop 3</text></g>
+  <g class="L l3"><rect x="418" y="84" width="130" height="172" rx="6" fill="#06d6a0"/><text class="t" x="483" y="165" text-anchor="middle" font-size="15" font-weight="700" fill="#06281f">Sirajganj</text><text class="t" x="483" y="185" text-anchor="middle" font-size="12" fill="#06281f">stop 2</text></g>
+  <g class="L l4"><rect x="552" y="84" width="134" height="172" rx="6" fill="#ffd166"/><text class="t" x="619" y="165" text-anchor="middle" font-size="15" font-weight="700" fill="#3d2c00">Tangail</text><text class="t" x="619" y="185" text-anchor="middle" font-size="12" fill="#3d2c00">stop 1 · at the door</text></g>
+  <g class="ok"><text class="t" x="450" y="298" text-anchor="middle" font-size="15" font-weight="700" fill="#3fb950">✓ Every drop-off is at the door when the truck reaches it. Nothing is unloaded twice.</text></g>
+  <g class="t" font-size="12" fill="#8b949e"><text x="760" y="110">Each layer =</text><text x="760" y="128">py3dbp packing</text><text x="760" y="146">inside a sub-box</text><text x="760" y="164">(W × H × L − y)</text><text x="760" y="200">y moves toward</text><text x="760" y="218">the door after</text><text x="760" y="236">every layer</text></g>
+</svg>
