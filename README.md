@@ -10,7 +10,6 @@
   <img src="https://img.shields.io/badge/SDG-9%20%C2%B7%2012%20%C2%B7%2013-3a86ff?style=for-the-badge" alt="SDG 9, 12, 13"/>
 </p>
 <p>
-  <img src="https://img.shields.io/badge/Node.js-Express-339933?logo=nodedotjs&logoColor=white" alt="Node.js + Express"/>
   <img src="https://img.shields.io/badge/Python-FastAPI-009688?logo=fastapi&logoColor=white" alt="Python FastAPI"/>
   <img src="https://img.shields.io/badge/PostgreSQL-JSONB-4169E1?logo=postgresql&logoColor=white" alt="PostgreSQL"/>
   <img src="https://img.shields.io/badge/React-PWA-61DAFB?logo=react&logoColor=black" alt="React PWA"/>
@@ -275,9 +274,9 @@ flowchart LR
     subgraph Clients["📱 Clients (React PWA, Bangla first)"]
         SH[Shipper] ~~~ OW[Owner] ~~~ DR[Driver] ~~~ HO[Hub operator] ~~~ AD[Admin]
     end
-    Clients --> API["⚙️ Node.js + Express"]
+    Clients --> API["🐍 Python + FastAPI"]
     API --> DB[("🐘 PostgreSQL<br/>row locks + JSONB plans")]
-    API --> PACK["🐍 FastAPI packer<br/>py3dbp + layered wrapper<br/>+ balance check"]
+    API --> PACK["📦 Packing module<br/>py3dbp + layered wrapper<br/>+ balance check"]
     API --> OSRM["🛣️ OSRM<br/>Bangladesh OSM (Geofabrik)"]
     API --> PAY["💳 bKash / Nagad<br/>sandbox"]
     Clients --> VIEW["🧊 Three.js<br/>3D loading view by stop"]
@@ -285,8 +284,8 @@ flowchart LR
 
 | Part | Choice | Why |
 |---|---|---|
-| Backend | Node.js + Express | The team knows it best |
-| Packing | Python FastAPI: py3dbp + layered wrapper + balance check | py3dbp is Python; our work is the drop-order layer |
+| Backend | Python + FastAPI (one service) | Same language as the packer, so packing runs in-process with no extra service |
+| Packing | py3dbp + layered wrapper + balance check, inside the backend | py3dbp is Python; our work is the drop-order layer |
 | Routing | OSRM + Bangladesh OpenStreetMap | Free, self-hosted road distances |
 | Database | PostgreSQL (PostGIS for tracking, stretch) | Row locks stop double-booking space; JSONB stores plans |
 | Frontend | React installable web app, Bangla first | Owners and drivers use phones |

@@ -240,8 +240,8 @@ Compare three ways of matching shipments on the same test data:
 
 | Part | Choice | Why |
 |---|---|---|
-| Backend | Node.js + Express | The team knows it best |
-| Packing | Small Python service (FastAPI): py3dbp + our layered wrapper + balance check | py3dbp is Python; Express calls it over HTTP. Our work is the drop-order layer |
+| Backend | Python + FastAPI (one service) | Same language as the packer, so packing runs in-process with no extra service |
+| Packing | py3dbp + our layered wrapper + balance check, inside the backend | py3dbp is Python; our work is the drop-order layer |
 | Routing | OSRM with the Bangladesh OpenStreetMap data (Geofabrik) | Free, self-hosted road distances and paths |
 | Database | PostgreSQL (add PostGIS only for live tracking, a stretch goal) | Row locks stop two bookings taking the same space; JSONB stores packing plans |
 | Frontend | React mobile web app (installable), Bangla first | Owners and drivers use phones |
