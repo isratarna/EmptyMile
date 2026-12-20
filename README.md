@@ -98,11 +98,11 @@ sequenceDiagram
 
 ## 🗺️ Hub network
 
-Every truck heading northwest crosses the **Bangabandhu Bridge**, then the road splits at **Hatikumrul**. So the network is **one trunk road plus branches**, with one hub per district.
+Every truck heading northwest crosses the **Jamuna Bridge**, then the road splits at **Hatikumrul**. So the network is **one trunk road plus branches**, with one hub per district.
 
 ```mermaid
 flowchart LR
-    D0(["🏁 D0 Dhaka<br/>Gabtoli / Aminbazar"]):::load --> SAV[Savar] --> D1["D1 Chandra<br/>(stretch)"]:::stretch --> T1[T1 Tangail]:::drop --> BB{{"🌉 Bangabandhu<br/>Bridge"}} --> R1(("R1 Hatikumrul<br/>Sirajganj")):::junction
+    D0(["🏁 D0 Dhaka<br/>Gabtoli / Aminbazar"]):::load --> SAV[Savar] --> D1["D1 Chandra<br/>(stretch)"]:::stretch --> T1[T1 Tangail]:::drop --> BB{{"🌉 Jamuna<br/>Bridge"}} --> R1(("R1 Hatikumrul<br/>Sirajganj")):::junction
 
     R1 -- north branch --> R2[R2 Bogura]:::drop --> R3[R3 Joypurhat]:::drop
     R2 -. spur .-> R4[R4 Naogaon]:::spur
