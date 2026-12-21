@@ -32,7 +32,7 @@ button, .skip { white-space: nowrap; font: 600 15px/1 "Anek Bangla", system-ui, 
 .skip { text-decoration: none; }
 button:hover, .skip:hover, button[aria-pressed=true] { background: #fff; color: #000; }
 button:focus-visible, .skip:focus-visible { outline: 2px solid #ffc46b; outline-offset: 2px; }
-@media (max-width: 700px) { h1.cap { top: 12vh; translate: none; width: 88vw; font-size: 13vw; } p.cap { right: 5vw; max-width: none; } nav span { display: none; } p.cap.end { top: 12vh; translate: none; width: 88vw; font-size: 13vw; } }
+@media (max-width: 700px) { h1.cap { top: calc(12vh + 50px); translate: none; width: 88vw; font-size: 13vw; } p.cap { right: 5vw; max-width: none; } nav { flex-wrap: wrap; } nav span { flex-basis: 100%; margin-bottom: 4px; } .logo { height: 36px; } p.cap.end { top: calc(12vh + 50px); translate: none; width: 88vw; font-size: 13vw; } }
 
 /* ---------- below the drive ---------- */
 main { --gold: #ffd34d; --line: #ffffff2e; font-size: clamp(18px, 1.5vw, 24px); line-height: 1.4; overflow-x: clip; }
