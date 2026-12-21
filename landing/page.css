@@ -27,7 +27,7 @@ p.cap.end { bottom: auto; top: 50%; translate: 0 -54%; width: 40vw; max-width: n
 /* the stops where goods come off */
 .bar i s { position: absolute; top: -3px; width: 7px; height: 7px; margin-left: -4px; border-radius: 50%; background: #000; border: 1.5px solid #fff; }
 nav { position: absolute; top: 3.4vh; left: 5vw; right: 5vw; display: flex; gap: 10px; align-items: center; font-weight: 700; font-size: 20px; }
-nav span { margin-right: auto; }
+nav span { margin-right: auto; } .logo { display: block; height: 44px; width: auto; }
 button, .skip { white-space: nowrap; font: 600 15px/1 "Anek Bangla", system-ui, sans-serif; color: #fff; background: #000a; border: 1px solid #fff6; border-radius: 99px; padding: 10px 16px 8px; cursor: pointer; }
 .skip { text-decoration: none; }
 button:hover, .skip:hover, button[aria-pressed=true] { background: #fff; color: #000; }
