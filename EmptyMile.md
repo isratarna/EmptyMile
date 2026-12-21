@@ -40,11 +40,11 @@ A platform that sells the empty space on returning trucks as small bookable slot
 
 ### 2.1 Hub network
 
-Every truck to the northwest crosses the **Bangabandhu Bridge**. After the bridge, the road splits at Hatikumrul (Sirajganj) into branches. So the network is a **trunk road plus branches**, with one hub per district.
+Every truck to the northwest crosses the **Jamuna Bridge**. After the bridge, the road splits at Hatikumrul (Sirajganj) into branches. So the network is a **trunk road plus branches**, with one hub per district.
 
 ```
 TRUNK (every truck):
-  Dhaka (Gabtoli) ─ Savar ─ Chandra ─ Tangail ─ Bangabandhu Bridge ─ Hatikumrul
+  Dhaka (Gabtoli) ─ Savar ─ Chandra ─ Tangail ─ Jamuna Bridge ─ Hatikumrul
                                                                          │
                          ┌───────────────────────────┬───────────────────┘
                          │                           │
@@ -283,7 +283,7 @@ Compare three ways of matching shipments on the same test data:
 - **Loaders may not follow the plan exactly.** The layered approach only needs the *order of layers* to be right, which is easy to follow even if item positions within a layer are not exact.
 - **Brokers are well established.** They have strong ties to unions and associations and influence prices (World Bank, 2019). Adoption depends on clearly lower prices and clear liability, which this project assumes but does not prove.
 - **Side-trip hubs get slower service.** Pabna, Naogaon and Sirajganj town are served only when a truck heads near them or the payout covers the extra km.
-- **Bangabandhu Bridge** tolls and jams add cost and delay; they are included in the extra-cost calculation but vary.
+- **Jamuna Bridge** tolls and jams add cost and delay; they are included in the extra-cost calculation but vary.
 - **Which leg runs empty** is inferred from reports, not measured; our few driver interviews can only check it roughly (Section 1.1).
 - **Results come from simulation** with generated test data, not real operations.
 

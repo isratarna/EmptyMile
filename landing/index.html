@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EmptyMile — No truck goes home empty</title>
+<link rel="stylesheet" href="style.css">
+<script src="strings.js" defer></script>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/DrawSVGPlugin.min.js" defer></script>
+<script type="module" src="scene3d.js"></script>
+<script src="story.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content" data-s="skip">Skip intro</a>
+<button class="lang" type="button" aria-label="Switch language">বাংলা</button>
+
+<section class="intro" aria-label="Animated story: one truck's night trip from Dhaka to Rajshahi">
+  <div class="stage">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="world">
+      <div class="camera">
+        <img class="layer" id="l-sky"  src="art/sky.svg"  alt="">
+        <img class="layer strip" id="l-far" data-w="2880" data-k="0.2" src="art/far.svg" alt="">
+        <div class="layer strip" id="l-mid" data-w="4800" data-k="0.5" data-src="art/mid.svg"><img src="art/mid.svg" alt=""></div>
+        <img class="layer strip" id="l-road" data-w="8000" data-k="1" src="art/road.svg" alt="">
+        <div class="layer" id="l-truck" data-src="art/truck.svg"><img src="art/truck.svg" alt="A loaded Bangladeshi truck at night, drawn in white lines"></div>
+        <div class="layer night"></div>
+        <div class="layer" id="l-lights" data-src="art/lights.svg"><img src="art/lights.svg" alt=""></div>
+      </div>
+    </div>
+    <h1 class="cap on" data-s="hero">Trucks go home empty. We fill them.</h1>
+    <p class="cap" data-s="lights">This Rajshahi truck came to Dhaka full. Tonight it goes home with four shops' goods.</p>
+    <p class="cap" data-s="depart">Loaded once at Gabtoli: last stop in first.</p>
+    <p class="cap" data-s="tangail">One layer per stop. The next stop is always by the door.</p>
+    <p class="cap" data-s="tangail2">Tangail: OTP checked, door-side layer out. Nothing else moves.</p>
+    <p class="cap" data-s="merge">Near the Jamuna, two highways become one road to the bridge.</p>
+    <p class="cap" data-s="bridge">Every truck to the northwest crosses the Jamuna Bridge.</p>
+    <p class="cap" data-s="sirajganj">At Hatikumrul the road splits. This truck goes west.</p>
+    <p class="cap" data-s="natore">Natore at first light. Again, only the door-side layer comes out.</p>
+    <p class="cap" data-s="rajshahi">Rajshahi. Delivered, and the owner is paid after delivery. This truck came home full.</p>
+    <p class="cap" data-s="outro">No truck goes home empty.</p>
+    <p class="cue" data-s="scroll">Scroll</p>
+    <div class="trip" aria-hidden="true">
+      <ol><li class="done">D0</li><li data-stop="tangail">Tangail</li><li data-stop="sirajganj">Sirajganj</li><li data-stop="natore">Natore</li><li data-stop="rajshahi">Rajshahi</li></ol>
+      <span class="clock">11:30 pm</span> · <span class="km">0</span> km
+    </div>
+  </div>
+</section>
+
+<main id="content" tabindex="-1">
+  <section><h2>How it works</h2><p>Trucks that came to Dhaka full usually drive home empty. EmptyMile sells that empty space as slots, loads goods once at the hub, last stop first, and unloads one layer at each stop.</p></section>
+  <section><h2>Hub network</h2><p>Eleven hubs from Gabtoli to Rajshahi Division. (Text to be written.)</p></section>
+  <section><h2>For truck owners</h2><p>Paid after delivery. (Text to be written.)</p></section>
+</main>
+</body>
+</html>

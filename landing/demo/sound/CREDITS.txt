@@ -1,0 +1,5 @@
+truck.m4a: edited (cut, looped, levelled) from "FSR Tarpan 239 D van starting"
+by Work With Sounds / Museum of Municipal Engineering, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+https://commons.wikimedia.org/wiki/File:WWS_FSRTarpan239Dvanstarting.ogg
+The licence requires this credit to be visible wherever the sound is used.
+Crickets, wind and river are generated in sound.js.

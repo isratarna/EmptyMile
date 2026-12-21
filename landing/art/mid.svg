@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4800 900" width="4800" height="900">
+  <style>
+    #mid .o { fill: none; stroke: #fff; stroke-linecap: round; stroke-linejoin: round; stroke-width: calc(1.5px / var(--zoom, 1)); }
+    #mid .d { fill: none; stroke: #fff; stroke-linecap: round; stroke-linejoin: round; stroke-width: calc(1px / var(--zoom, 1)); }
+  </style>
+  <defs>
+    <g id="pole">
+      <line x1="0" y1="740" x2="0" y2="620" class="o"/>
+      <line x1="-10" y1="630" x2="10" y2="630" class="d"/>
+    </g>
+    <g id="palm">
+      <path d="M0 740 q6 -60 -4 -110" class="d"/>
+      <path d="M-4 630 q-18 -14 -30 4 M-4 630 q-14 -22 6 -28 M-4 630 q12 -20 30 -4 M-4 630 q14 -4 26 14" class="d"/>
+    </g>
+    <g id="tree">
+      <path d="M0 740 L0 690" class="d"/>
+      <path d="M-18 690 q-2 -36 18 -40 q20 4 18 40 q-18 8 -36 0 Z" class="d"/>
+    </g>
+    <g id="tuft">
+      <path d="M0 0 q-3 -10 -8 -14 M0 0 q0 -12 2 -18 M0 0 q4 -9 10 -13" class="d"/>
+    </g>
+    <g id="boat">
+      <path d="M-22 0 L22 0 L14 8 L-14 8 Z" fill="#000" class="o"/>
+      <line x1="0" y1="0" x2="0" y2="-20" class="d"/>
+      <circle cx="0" cy="-22" r="3" fill="#fff" stroke="none"/>
+    </g>
+    <g id="carriage">
+      <rect x="0" y="572" width="56" height="22" rx="3" fill="#000" class="o"/>
+      <line x1="8" y1="596" x2="8" y2="600" class="d"/>
+      <line x1="48" y1="596" x2="48" y2="600" class="d"/>
+    </g>
+  </defs>
+
+  <g id="mid" class="d">
+    <!-- Electric poles every 300 units with sagging wires between them -->
+    <g id="poles">
+      <use href="#pole" x="0" y="0"/>
+      <use href="#pole" x="300" y="0"/>
+      <use href="#pole" x="600" y="0"/>
+      <use href="#pole" x="900" y="0"/>
+      <use href="#pole" x="1200" y="0"/>
+      <use href="#pole" x="1500" y="0"/>
+      <use href="#pole" x="1800" y="0"/>
+      <use href="#pole" x="2100" y="0"/>
+      <use href="#pole" x="2400" y="0"/>
+      <use href="#pole" x="2700" y="0"/>
+      <use href="#pole" x="3000" y="0"/>
+      <use href="#pole" x="3300" y="0"/>
+      <use href="#pole" x="3600" y="0"/>
+      <use href="#pole" x="3900" y="0"/>
+      <use href="#pole" x="4200" y="0"/>
+      <use href="#pole" x="4500" y="0"/>
+      <use href="#pole" x="4800" y="0"/>
+    </g>
+    <path d="M0 626 Q150 660 300 626 Q450 660 600 626 Q750 660 900 626 Q1050 660 1200 626 Q1350 660 1500 626 Q1650 660 1800 626 Q1950 660 2100 626 Q2250 660 2400 626 Q2550 660 2700 626 Q2850 660 3000 626 Q3150 660 3300 626 Q3450 660 3600 626 Q3750 660 3900 626 Q4050 660 4200 626 Q4350 660 4500 626 Q4650 660 4800 626" class="d"/>
+
+    <!-- Palms and other trees -->
+    <use href="#palm" x="120" y="0"/>
+    <use href="#tree" x="240" y="0"/>
+    <use href="#palm" x="420" y="0"/>
+    <use href="#palm" x="700" y="0"/>
+    <use href="#tree" x="820" y="0"/>
+    <use href="#palm" x="1000" y="0"/>
+    <use href="#tree" x="1150" y="0"/>
+    <use href="#palm" x="1350" y="0"/>
+    <use href="#palm" x="1650" y="0"/>
+    <use href="#tree" x="1750" y="0"/>
+    <use href="#palm" x="1950" y="0"/>
+    <use href="#tree" x="2050" y="0"/>
+    <use href="#palm" x="2250" y="0"/>
+    <use href="#tree" x="3500" y="0"/>
+    <use href="#palm" x="3700" y="0"/>
+    <use href="#tree" x="3850" y="0"/>
+    <use href="#palm" x="4050" y="0"/>
+    <use href="#tree" x="4300" y="0"/>
+    <use href="#palm" x="4600" y="0"/>
+    <use href="#tree" x="4700" y="0"/>
+
+    <!-- Paddy-field rows (short dashed lines) -->
+    <g id="paddy" stroke-dasharray="14 10" opacity="0.7">
+      <line x1="0" y1="680" x2="2400" y2="680" class="d"/>
+      <line x1="0" y1="705" x2="2400" y2="705" class="d"/>
+      <line x1="0" y1="730" x2="2400" y2="730" class="d"/>
+      <line x1="3200" y1="680" x2="3400" y2="680" class="d"/>
+      <line x1="3200" y1="705" x2="3400" y2="705" class="d"/>
+      <line x1="4400" y1="680" x2="4800" y2="680" class="d"/>
+      <line x1="4400" y1="705" x2="4800" y2="705" class="d"/>
+      <line x1="4400" y1="730" x2="4800" y2="730" class="d"/>
+    </g>
+
+    <!-- River section x 2400-3200 under the Jamuna Bridge -->
+    <g id="river">
+      <line x1="2400" y1="700" x2="3200" y2="700" class="d"/>
+      <line x1="2440" y1="730" x2="2600" y2="730" class="d"/>
+      <line x1="2700" y1="735" x2="2960" y2="735" class="d"/>
+      <line x1="3080" y1="730" x2="3200" y2="730" class="d"/>
+      <line x1="2400" y1="770" x2="2540" y2="770" class="d"/>
+      <line x1="2620" y1="775" x2="2760" y2="775" class="d"/>
+      <line x1="2900" y1="772" x2="3140" y2="772" class="d"/>
+      <line x1="2440" y1="820" x2="2580" y2="820" class="d"/>
+      <line x1="2680" y1="826" x2="2880" y2="826" class="d"/>
+      <line x1="2960" y1="820" x2="3180" y2="820" class="d"/>
+      <line x1="2420" y1="870" x2="2640" y2="870" class="d"/>
+      <line x1="2760" y1="876" x2="3020" y2="876" class="d"/>
+    </g>
+
+    <!-- Moon reflection: column of short horizontal lines at x 2800 -->
+    <g id="moon-reflection" class="d">
+      <line x1="2776" y1="712" x2="2824" y2="712"/>
+      <line x1="2770" y1="740" x2="2830" y2="740"/>
+      <line x1="2762" y1="768" x2="2838" y2="768"/>
+      <line x1="2758" y1="796" x2="2842" y2="796"/>
+      <line x1="2754" y1="824" x2="2846" y2="824"/>
+      <line x1="2750" y1="852" x2="2850" y2="852"/>
+      <line x1="2746" y1="880" x2="2854" y2="880"/>
+    </g>
+
+    <!-- Fishing boats, each with a small lantern -->
+    <use href="#boat" x="2520" y="752"/>
+    <use href="#boat" x="2980" y="792"/>
+    <use href="#boat" x="3120" y="842"/>
+
+    <!-- Char sandbar with kash grass tufts -->
+    <path d="M2300 760 Q2600 742 2900 752 Q3150 758 3300 764" class="d"/>
+    <use href="#tuft" x="2640" y="746"/>
+    <use href="#tuft" x="2690" y="744"/>
+    <use href="#tuft" x="2750" y="748"/>
+    <use href="#tuft" x="2990" y="752"/>
+    <use href="#tuft" x="3040" y="750"/>
+    <use href="#tuft" x="3170" y="757"/>
+
+    <!-- Railway bridge girder at y 600, x 2400-3200 -->
+    <g id="girder" class="d">
+      <line x1="2400" y1="598" x2="3200" y2="598"/>
+      <line x1="2400" y1="612" x2="3200" y2="612"/>
+      <path d="M2400 612 L2440 598 L2480 612 L2520 598 L2560 612 L2600 598 L2640 612 L2680 598 L2720 612 L2760 598 L2800 612 L2840 598 L2880 612 L2920 598 L2960 612 L3000 598 L3040 612 L3080 598 L3120 612 L3160 598 L3200 612" opacity="0.8"/>
+    </g>
+
+    <!-- Train: locomotive + 4 carriages, about 300 units, placed at x 2500 -->
+    <g id="train" transform="translate(2500 0)" class="o">
+      <path d="M0 596 L0 576 L14 566 L56 566 L56 596 Z" fill="#000"/>
+      <circle cx="16" cy="598" r="4" class="d"/>
+      <circle cx="46" cy="598" r="4" class="d"/>
+      <use href="#carriage" x="60" y="0"/>
+      <use href="#carriage" x="120" y="0"/>
+      <use href="#carriage" x="180" y="0"/>
+      <use href="#carriage" x="240" y="0"/>
+    </g>
+
+    <!-- Fog bands over the fields x 3400-4400, hidden until dawn -->
+    <g id="fog" opacity="0" class="d" stroke-width="16" stroke-opacity="0.25">
+      <line x1="3400" y1="650" x2="4400" y2="650"/>
+      <line x1="3400" y1="690" x2="4400" y2="690"/>
+      <line x1="3400" y1="725" x2="4400" y2="725"/>
+      <line x1="3400" y1="750" x2="4400" y2="750"/>
+    </g>
+  </g>
+</svg>

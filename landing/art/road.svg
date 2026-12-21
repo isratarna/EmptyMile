@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8000 900" width="8000" height="900">
+<style>
+.o{stroke-width:calc(1.5px / var(--zoom, 1))}
+.d{stroke-width:calc(1px / var(--zoom, 1))}
+@media (prefers-reduced-motion: no-preference){
+#steam path{animation:steam 3s ease-out infinite}
+#steam path:nth-child(2){animation-delay:1s}
+#steam path:nth-child(3){animation-delay:2s}
+@keyframes steam{0%{opacity:0;transform:translateY(0)}25%{opacity:.8}100%{opacity:0;transform:translateY(-28px)}}
+}
+</style>
+<defs>
+<g id="lp"><line class="o" x1="0" y1="760" x2="0" y2="500"/><path class="o" fill="#000" d="M-30 504 L-12 488 H12 L30 504 Z"/></g>
+<g id="mango"><line class="o" x1="0" y1="760" x2="0" y2="690"/><circle class="o" fill="#000" cx="0" cy="660" r="36"/><path class="d" d="M-18 650 Q0 630 18 650"/></g>
+<g id="rick"><path class="o" fill="#000" d="M0 760 V722 H46 L58 704 H84 V760"/><path class="d" d="M0 722 Q30 694 60 702"/><circle class="o" fill="#000" cx="14" cy="752" r="8"/><circle class="o" fill="#000" cx="72" cy="752" r="8"/></g>
+</defs>
+<g id="road" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+<line class="o" x1="0" y1="760" x2="8000" y2="760"/>
+<line class="o" x1="0" y1="800" x2="8000" y2="800"/>
+<line class="d" x1="0" y1="780" x2="8000" y2="780" stroke-dasharray="40 30"/>
+<line class="d" x1="0" y1="820" x2="8000" y2="820"/>
+<line class="o" x1="1150" y1="760" x2="1150" y2="480"/>
+<g id="lamp" transform="translate(1150 480)"><path class="o" d="M-28 0 H0 Q8 -6 20 0"/><path class="o" fill="#000" d="M-30 4 L-12 -12 H12 L30 4 Z"/></g>
+<g id="tea">
+<path class="o" fill="#000" d="M385 620 L475 575 L565 620 Z"/>
+<rect class="o" fill="#000" x="400" y="620" width="150" height="140"/>
+<path class="d" d="M420 700 H540"/>
+<ellipse class="d" cx="510" cy="688" rx="12" ry="10"/>
+<line class="o" x1="410" y1="745" x2="545" y2="745"/>
+<g id="steam">
+<path class="d" d="M504 668 q-6 -10 0 -20 q6 -10 0 -20"/>
+<path class="d" d="M510 668 q-6 -10 0 -20 q6 -10 0 -20"/>
+<path class="d" d="M516 668 q-6 -10 0 -20 q6 -10 0 -20"/>
+</g></g>
+<g><rect class="o" fill="#000" x="960" y="700" width="80" height="60" rx="4"/>
+<text x="1000" y="719" fill="#fff" font-family="sans-serif" font-size="11" text-anchor="middle">রাজশাহী</text>
+<text x="1000" y="740" fill="#fff" font-family="sans-serif" font-size="11" text-anchor="middle">২৩৩ কিমি</text></g>
+<g><rect class="o" fill="#000" x="1960" y="700" width="80" height="60" rx="4"/>
+<text x="2000" y="719" fill="#fff" font-family="sans-serif" font-size="11" text-anchor="middle">রাজশাহী</text>
+<text x="2000" y="740" fill="#fff" font-family="sans-serif" font-size="11" text-anchor="middle">১৯৫ কিমি</text></g>
+<g><rect class="o" fill="#000" x="2960" y="700" width="80" height="60" rx="4"/>
+<text x="3000" y="719" fill="#fff" font-family="sans-serif" font-size="11" text-anchor="middle">রাজশাহী</text>
+<text x="3000" y="740" fill="#fff" font-family="sans-serif" font-size="11" text-anchor="middle">১৫৮ কিমি</text></g>
+<g><rect class="o" fill="#000" x="3960" y="700" width="80" height="60" rx="4"/>
+<text x="4000" y="719" fill="#fff" font-family="sans-serif" font-size="11" text-anchor="middle">রাজশাহী</text>
+<text x="4000" y="740" fill="#fff" font-family="sans-serif" font-size="11" text-anchor="middle">১২০ কিমি</text></g>
+<g><rect class="o" fill="#000" x="4960" y="700" width="80" height="60" rx="4"/>
+<text x="5000" y="719" fill="#fff" font-family="sans-serif" font-size="11" text-anchor="middle">রাজশাহী</text>
+<text x="5000" y="740" fill="#fff" font-family="sans-serif" font-size="11" text-anchor="middle">৮৩ কিমি</text></g>
+<g><rect class="o" fill="#000" x="5960" y="700" width="80" height="60" rx="4"/>
+<text x="6000" y="719" fill="#fff" font-family="sans-serif" font-size="11" text-anchor="middle">রাজশাহী</text>
+<text x="6000" y="740" fill="#fff" font-family="sans-serif" font-size="11" text-anchor="middle">৪৫ কিমি</text></g>
+<g><rect class="o" fill="#000" x="6960" y="700" width="80" height="60" rx="4"/>
+<text x="7000" y="719" fill="#fff" font-family="sans-serif" font-size="11" text-anchor="middle">রাজশাহী</text>
+<text x="7000" y="740" fill="#fff" font-family="sans-serif" font-size="11" text-anchor="middle">৮ কিমি</text></g>
+<g><rect class="o" fill="#000" x="7080" y="700" width="80" height="60" rx="4"/>
+<text x="7120" y="719" fill="#fff" font-family="sans-serif" font-size="11" text-anchor="middle">রাজশাহী</text>
+<text x="7120" y="740" fill="#fff" font-family="sans-serif" font-size="11" text-anchor="middle">০ কিমি</text></g>
+<g id="dhaba"><path class="o" fill="#000" d="M1805 600 H2005 L1990 575 H1820 Z"/>
+<rect class="o" fill="#000" x="1820" y="600" width="170" height="160"/>
+<rect class="o" fill="#000" x="1840" y="618" width="130" height="34"/>
+<text x="1905" y="641" fill="#fff" font-family="sans-serif" font-size="16" text-anchor="middle">ধাবা</text>
+<rect class="d" x="1840" y="670" width="50" height="40"/><rect class="d" x="1920" y="670" width="50" height="40"/>
+</g>
+<g transform="translate(2200 0)">
+<rect class="o" fill="#000" x="0" y="560" width="180" height="200"/>
+<path class="o" fill="#000" d="M-12 560 L90 520 L192 560"/>
+<rect class="o" fill="#000" x="20" y="592" width="140" height="44"/>
+<text x="90" y="610" fill="#fff" font-family="sans-serif" font-size="12" text-anchor="middle">TANGAIL HUB</text>
+<text x="90" y="630" fill="#fff" font-family="sans-serif" font-size="14" text-anchor="middle">টাঙ্গাইল</text>
+<rect class="d" x="70" y="680" width="40" height="80"/>
+</g>
+<use href="#rick" x="2410" y="0"/>
+<use href="#rick" x="2515" y="0"/>
+<g transform="translate(5000 0)">
+<rect class="o" fill="#000" x="0" y="560" width="180" height="200"/>
+<path class="o" fill="#000" d="M-12 560 L90 520 L192 560"/>
+<rect class="o" fill="#000" x="20" y="592" width="140" height="44"/>
+<text x="90" y="610" fill="#fff" font-family="sans-serif" font-size="12" text-anchor="middle">SIRAJGANJ HUB</text>
+<text x="90" y="630" fill="#fff" font-family="sans-serif" font-size="14" text-anchor="middle">সিরাজগঞ্জ</text>
+<rect class="d" x="70" y="680" width="40" height="80"/>
+</g>
+<use href="#rick" x="5210" y="0"/>
+<use href="#rick" x="5315" y="0"/>
+<g transform="translate(5800 0)">
+<rect class="o" fill="#000" x="0" y="560" width="180" height="200"/>
+<path class="o" fill="#000" d="M-12 560 L90 520 L192 560"/>
+<rect class="o" fill="#000" x="20" y="592" width="140" height="44"/>
+<text x="90" y="610" fill="#fff" font-family="sans-serif" font-size="12" text-anchor="middle">NATORE HUB</text>
+<text x="90" y="630" fill="#fff" font-family="sans-serif" font-size="14" text-anchor="middle">নাটোর</text>
+<rect class="d" x="70" y="680" width="40" height="80"/>
+</g>
+<use href="#rick" x="6010" y="0"/>
+<use href="#rick" x="6115" y="0"/>
+<g transform="translate(7000 0)">
+<rect class="o" fill="#000" x="0" y="560" width="180" height="200"/>
+<path class="o" fill="#000" d="M-12 560 L90 520 L192 560"/>
+<rect class="o" fill="#000" x="20" y="592" width="140" height="44"/>
+<text x="90" y="610" fill="#fff" font-family="sans-serif" font-size="12" text-anchor="middle">RAJSHAHI HUB</text>
+<text x="90" y="630" fill="#fff" font-family="sans-serif" font-size="14" text-anchor="middle">রাজশাহী</text>
+<rect class="d" x="70" y="680" width="40" height="80"/>
+</g>
+<use href="#rick" x="7210" y="0"/>
+<g id="toll"><path class="o" fill="#000" d="M3150 640 H3250"/>
+<rect class="o" fill="#000" x="3160" y="640" width="80" height="120"/>
+<rect class="d" x="3175" y="655" width="50" height="30"/>
+<line class="o" x1="3250" y1="700" x2="3340" y2="700"/><circle class="o" cx="3250" cy="700" r="5"/></g>
+<line class="o" x1="3300" y1="722" x2="4800" y2="722"/>
+<path class="d" d="M3300 722 V760 M3340 722 V760 M3380 722 V760 M3420 722 V760 M3460 722 V760 M3500 722 V760 M3540 722 V760 M3580 722 V760 M3620 722 V760 M3660 722 V760 M3700 722 V760 M3740 722 V760 M3780 722 V760 M3820 722 V760 M3860 722 V760 M3900 722 V760 M3940 722 V760 M3980 722 V760 M4020 722 V760 M4060 722 V760 M4100 722 V760 M4140 722 V760 M4180 722 V760 M4220 722 V760 M4260 722 V760 M4300 722 V760 M4340 722 V760 M4380 722 V760 M4420 722 V760 M4460 722 V760 M4500 722 V760 M4540 722 V760 M4580 722 V760 M4620 722 V760 M4660 722 V760 M4700 722 V760 M4740 722 V760 M4780 722 V760"/>
+<path class="d" d="M3300 760 L3400 722 L3500 760 L3600 722 L3700 760 L3800 722 L3900 760 L4000 722 L4100 760 L4200 722 L4300 760 L4400 722 L4500 760 L4600 722 L4700 760 L4800 722"/>
+<line class="o" x1="3300" y1="760" x2="3300" y2="722"/>
+<use href="#lp" x="3400" y="0"/>
+<use href="#lp" x="3600" y="0"/>
+<use href="#lp" x="3800" y="0"/>
+<use href="#lp" x="4000" y="0"/>
+<use href="#lp" x="4200" y="0"/>
+<use href="#lp" x="4400" y="0"/>
+<use href="#lp" x="4600" y="0"/>
+<use href="#lp" x="4800" y="0"/>
+<g id="signpost"><line class="o" x1="5100" y1="760" x2="5100" y2="520"/>
+<polygon class="o" fill="#000" points="5100,520 5230,520 5245,534 5230,548 5100,548"/>
+<text x="5150" y="538" fill="#fff" font-family="sans-serif" font-size="13" text-anchor="middle">Bogura ↑ বগুড়া</text>
+<polygon class="o" fill="#000" points="5100,572 5240,572 5262,596 5240,620 5100,620"/>
+<text x="5170" y="590" fill="#fff" font-family="sans-serif" font-size="12" text-anchor="middle">Natore / Rajshahi →</text>
+<text x="5170" y="608" fill="#fff" font-family="sans-serif" font-size="12" text-anchor="middle">নাটোর / রাজশাহী</text></g>
+<use href="#mango" x="6650" y="0"/>
+<use href="#mango" x="6850" y="0"/>
+<use href="#mango" x="7450" y="0"/>
+<use href="#mango" x="7650" y="0"/>
+<use href="#mango" x="7850" y="0"/>
+</g>
+</svg>
