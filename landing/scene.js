@@ -1,6 +1,6 @@
 // Ink-style 3D night drive. Everything is white ink on black: heavy outer contours, thin inner lines,
 // hatched tone for volume. Scenery only exists where light or the truck's surroundings reveal it.
-import * as THREE from '../vendor/three.module.min.js';
+import * as THREE from './vendor/three.module.min.js';
 import { drawPanels, drawLabel } from './art.js';
 
 const { abs, sin, cos, tan, atan2, hypot, min, max, floor, exp, PI } = Math;

@@ -1,4 +1,4 @@
-// Shared by ink.html and painted.html; <html data-look> picks the version.
+// Runs the landing page (index.html).
 import { createScene, distance, STOPS, LAST } from './scene.js';
 import { createSound } from './sound.js';
 import { film } from './sections.js';
