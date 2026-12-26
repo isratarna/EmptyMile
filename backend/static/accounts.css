@@ -48,6 +48,9 @@
 .gate button { padding: .7em 1.1em .55em; border: 1px solid #ffffff66; border-radius: 99px; background: #000; color: #fff; font: 600 1rem/1.2 var(--font); cursor: pointer; }
 .gate button span { color: inherit !important; }
 .gate button.main { width: 100%; padding: .85em 1.2em .7em; border-color: var(--gold); background: var(--gold); color: #000; font-size: 1.15rem; }
+.gate a.main { display: block; padding: .85em 1.2em .7em; border-radius: 99px; background: var(--gold); color: #000; font-weight: 600; font-size: 1.15rem; line-height: 1.2; text-align: center; text-decoration: none; }
+.gate a.main span { color: inherit; }
+.gate a.main:hover { background: #fff; }
 .gate button:hover:not(:disabled), .gate button[aria-pressed=true] { border-color: #fff; background: #fff; color: #000; }
 .gate button:disabled { color: #a5a5a5; cursor: default; }
 .gate .show { position: absolute; right: 0; top: -.35em; padding: .4em .8em .25em; font-size: .85rem; }

@@ -340,11 +340,29 @@ In `.env`, replace `YOUR_PASSWORD` with your PostgreSQL password. The `.env` fil
 | http://localhost:8000/ | The landing page |
 | http://localhost:8000/signup/ | Sign up. `/login/` and `/reset/` are next to it |
 | http://localhost:8000/account/ | Your account. New users send photos of their papers here |
+| http://localhost:8000/hub/ | Today's trips, for hub operators and admins. The next truck to load is in gold |
+| http://localhost:8000/hub/trips/2/ | One trip and its loading plan in 3D, step by step |
 | http://localhost:8000/admin/ | The admin panel. Log in with the phone and password from `createsuperuser`. Under "Papers", approve or reject what users sent |
 | http://localhost:8000/api/me/ | Who is logged in: name, phone, role and whether their papers are approved. 403 when nobody is |
 | http://localhost:8000/api/health/ | `{"status": "ok", "database": "ok"}` when the server and the database both work |
 
 **Try sign up without WhatsApp.** Put `DEMO_MODE=True` in `.env` and start the server again. The fake numbers `01000000000` to `01000000099` now get the code `123456`, and nothing is sent. Real numbers never get `123456`.
+
+**Try the 3D loading plan.** Log in with the admin account from step 4 and open `/hub/`. The four trips are samples until trucks and trips have their own tables. The top of [`backend/hub/plans.py`](backend/hub/plans.py) says what a loading plan must contain. The pages are in Bangla; add `?lang=en` to an address to see that page in English.
+
+<details>
+<summary><b>📱 Open it on your phone</b></summary>
+
+The phone and the computer must be on the same Wi-Fi.
+
+1. Run `ipconfig` and find the "IPv4 Address" of your Wi-Fi, for example `192.168.0.10`.
+2. Add this line to `.env`, with your own address: `ALLOWED_HOSTS=localhost,127.0.0.1,192.168.0.10`
+3. Start the server with `.venv\Scripts\python manage.py runserver 0.0.0.0:8000`. If Windows asks, allow private networks only.
+4. On the phone, open `http://192.168.0.10:8000/hub/` and log in.
+
+Over plain `http`, a phone does not let the page keep the screen on. That starts to work when the site is online with `https`.
+
+</details>
 
 <details>
 <summary><b>💬 Send real codes on WhatsApp</b></summary>
@@ -375,6 +393,7 @@ If no code arrives, look at the server window. A message that WhatsApp refused i
 | `password authentication failed` | The password in `.env` is wrong. If it has `@`, `:`, `/` or `#`, write it URL-encoded (`@` is `%40`) |
 | `database "emptymile" does not exist` | Run the `createdb` line in step 3 |
 | `connection refused` | PostgreSQL is not running. Open the Windows "Services" app and start `postgresql-x64-17` |
+| `Invalid HTTP_HOST header` | Add the address that you opened to `ALLOWED_HOSTS` in `.env` |
 | `relation ... does not exist`, or a page breaks after `git pull` | Run `pip install -r requirements.txt` and `migrate` again |
 
 </details>

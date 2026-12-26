@@ -1,0 +1,64 @@
+{% extends "hub/base.html" %}
+{% load static hub %}
+{% block title %}{% if bn %}লোডিং প্ল্যান{% else %}Loading plan{% endif %}, {{ trip.truck.number }}{% endblock %}
+{% block script %}<script type="module" src="{% static "hub/plan.js" %}"></script>
+{# all at once, because a slow phone would otherwise find them one after another #}
+<link rel="modulepreload" href="{% static "hub/truck3d.js" %}"><link rel="modulepreload" href="{% static "hub/goods.js" %}"><link rel="modulepreload" href="{% static "hub/OrbitControls.js" %}">
+<link rel="modulepreload" href="{% static "landing/scene.js" %}"><link rel="modulepreload" href="{% static "landing/art.js" %}"><link rel="modulepreload" href="{% static "landing/vendor/three.module.min.js" %}">{% endblock %}
+{% block corner %}<a class="pill" href="{% url "hub" %}">← {% if bn %}আজকের ট্রিপ{% else %}Today's trips{% endif %}</a>{% endblock %}
+{% block content %}
+<main class="plan">
+  <div class="stage">
+    {% include "hub/from_above.html" with plan=trip.from_above %}
+    <canvas role="img" aria-label="{% if bn %}মাল ভরা ট্রাকের ৩ডি ছবি। ধাপের তালিকায় একই কথা লেখা আছে।{% else %}The loaded truck in 3D. The list of steps says the same in words.{% endif %}"></canvas>
+    <div class="looks" role="group" aria-label="{% if bn %}কোন দিক থেকে দেখবেন{% else %}Where to look from{% endif %}" hidden>
+      <button type="button" data-look="corner" aria-pressed="true">{% if bn %}৩ডি{% else %}3D{% endif %}</button>
+      <button type="button" data-look="door" aria-pressed="false">{% if bn %}দরজা{% else %}Door{% endif %}</button>
+      <button type="button" data-look="side" aria-pressed="false">{% if bn %}পাশ{% else %}Side{% endif %}</button>
+      <button type="button" data-look="top" aria-pressed="false">{% if bn %}উপর{% else %}Top{% endif %}</button>
+    </div>
+  </div>
+  <div class="panel">
+    <h1>{{ trip.truck.number }}{% include "hub/sample.html" %} <span>{{ trip.clock }}, {{ trip.truck.name }}</span></h1>
+    <ol class="route stops">
+      <li><i></i>{% if bn %}গাবতলী{% else %}Gabtoli{% endif %}</li>
+      {% for stop in trip.stops %}<li><button type="button" data-stop="{{ forloop.counter }}" aria-pressed="false" style="--stop: {{ stop.colour }}; --ink: {{ stop.ink }}"><i>{{ stop.number }}</i>{{ stop.name }} <small>{% if bn %}{{ stop.count|digits:lang }}টা মাল{% else %}{{ stop.count }} items{% endif %}</small></button></li>
+      {% endfor %}</ol>
+    <div class="lead">
+    <section class="now" aria-live="polite">
+      <div data-when="start"><strong>{% if bn %}{{ trip.items|length|digits:lang }}টা মাল, {{ trip.steps|length|digits:lang }}টা ধাপ{% else %}{{ trip.items|length }} items in {{ trip.steps|length }} steps{% endif %}</strong>
+        <p>{% if bn %}শেষ স্টপের মাল ওঠে সবার আগে।{% else %}The last stop's goods go in first.{% endif %}</p>
+        <p class="hint" hidden>{% if bn %}ট্রাক ঘোরাতে পাশে টানুন। বাক্সে চাপ দিলে তার ধাপ দেখাবে।{% else %}Drag sideways to turn the truck. Tap a box to see its step.{% endif %}</p></div>
+      <div data-when="step" hidden><p class="count">{% if bn %}ধাপ <span></span> / {{ trip.steps|length|digits:lang }}{% else %}Step <span></span> of {{ trip.steps|length }}{% endif %}</p><div></div></div>
+      <div data-when="end" hidden><strong>{% if bn %}সব মাল উঠেছে।{% else %}Everything is in.{% endif %}</strong>
+        <p>{% if bn %}গুনে মিলিয়ে নিন, তারপর দরজা বন্ধ করুন।{% else %}Count the goods once more, then close the gate.{% endif %}</p></div>
+    </section>
+    <div class="go" hidden>
+      <button type="button" class="back">{% if bn %}আগের{% else %}Back{% endif %}</button>
+      <input type="range" min="1" max="{{ trip.steps|length }}" value="1" aria-label="{% if bn %}ধাপ{% else %}Step{% endif %}">
+      <button type="button" class="on"><span data-when="start">{% if bn %}শুরু করুন{% else %}Start loading{% endif %}</span><span data-when="step" hidden>{% if bn %}পরের ধাপ{% else %}Next step{% endif %}</span><span data-when="end" hidden>{% if bn %}আবার দেখুন{% else %}See it again{% endif %}</span></button>
+    </div>
+    <button type="button" class="pill aloud" aria-pressed="false" hidden>{% if bn %}পড়ে শোনান{% else %}Read aloud{% endif %}</button>
+    </div>
+    <h2>{% if bn %}কোনটার পরে কোনটা{% else %}Loading order{% endif %}</h2>
+    <p class="note">{% if bn %}বাঁ আর ডান মানে দরজায় দাঁড়িয়ে ভেতরে তাকালে।{% else %}Left and right are as you see them from the door.{% endif %}</p>
+    <ol class="steps">
+      {% for step in trip.steps %}<li><button type="button" data-step="{{ forloop.counter }}">
+        <b>{{ forloop.counter|digits:lang }}</b>
+        <strong>{% if bn %}{{ step.count|digits:lang }}টা {{ step.name }}{% else %}{{ step.count }} {{ step.name|lower }}{% endif %}</strong>
+        <span class="where">{{ step.where|capfirst }}</span>
+        <span>{{ step.how }}</span>
+        <span class="to"><i style="--stop: {{ step.to.colour }}; --ink: {{ step.to.ink }}">{{ step.to.number }}</i> {{ step.to.name }}, {{ step.kg|digits:lang }} {% if bn %}কেজি{% else %}kg{% endif %}, <span>{{ step.shipment }}</span></span>
+      </button></li>
+      {% endfor %}</ol>
+    <h2>{% if bn %}পুরো ট্রাক{% else %}The whole truck{% endif %}</h2>
+    <dl>
+      <div><dt>{% if bn %}ওজন{% else %}Weight{% endif %}</dt><dd>{{ trip.totals.kg|digits:lang }} / {{ trip.truck.max_kg|digits:lang }} {% if bn %}কেজি{% else %}kg{% endif %}</dd></div>
+      <div><dt>{% if bn %}জায়গা{% else %}Space{% endif %}</dt><dd>{{ trip.totals.space_percent|digits:lang }}% {% if bn %}ভরা{% else %}full{% endif %}</dd></div>
+      <div><dt>{% if bn %}ওজন কোথায়{% else %}Where the weight sits{% endif %}</dt>
+        {% with t=trip.totals %}<dd>{% if bn %}সামনে {{ t.front|digits:lang }}%, পেছনে {{ t.back|digits:lang }}%<br>বাঁয়ে {{ t.left|digits:lang }}%, ডানে {{ t.right|digits:lang }}%{% else %}Front {{ t.front }}%, back {{ t.back }}%<br>Left {{ t.left }}%, right {{ t.right }}%{% endif %}</dd>{% endwith %}</div>
+    </dl>
+  </div>
+</main>
+{{ plan|json_script:"plan" }}
+{% endblock %}

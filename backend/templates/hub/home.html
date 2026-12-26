@@ -1,0 +1,29 @@
+{% extends "hub/base.html" %}
+{% load static hub %}
+{% block title %}{% if bn %}আজকের ট্রিপ{% else %}Today's trips{% endif %}{% endblock %}
+{% block script %}<script type="module" src="{% static "hub/home.js" %}"></script>{% endblock %}
+{% block content %}
+<main class="day">
+  <div class="road"><h1>
+    {% if next %}{% if bn %}আজকের ট্রিপ{% else %}Today's trips{% endif %}
+    {% elif gone %}{% if bn %}আজকের সব ট্রাক চলে গেছে।{% else %}All of today's trucks have left.{% endif %}
+    {% else %}{% if bn %}আজ কোনো ট্রিপ নেই।{% else %}No trips today.{% endif %}{% endif %}</h1>
+    <img src="{% if next %}{% static "landing/img/painted-truckfull.webp" %}{% else %}{% static "landing/img/painted-truckempty.webp" %}{% endif %}" alt=""></div>
+  {% if next %}{% with trip=next %}
+  <section class="next">
+    <div><p class="tag">{% if bn %}এরপর এই ট্রাক{% else %}Load this one next{% endif %}{% include "hub/sample.html" %}</p>
+    <p class="time">{{ trip.clock }}</p>
+    <p class="wait" data-leaves="{{ trip.leaves|date:"c" }}" hidden></p>
+    <p class="truck">{{ trip.truck.number }} <span>{{ trip.truck.name }}</span></p>
+    <a class="button" href="{% url "hub-trip" trip.id %}">{% if bn %}লোডিং প্ল্যান খুলুন{% else %}Open the loading plan{% endif %}</a></div>
+    <div>{% include "hub/route.html" %}
+    {% include "hub/from_above.html" with plan=trip.from_above %}
+    <p class="load">{% if bn %}{{ trip.items|length|digits:lang }}টা মাল, {{ trip.totals.kg|digits:lang }} কেজি, জায়গা {{ trip.totals.space_percent|digits:lang }}% ভরা{% else %}{{ trip.items|length }} items, {{ trip.totals.kg|digits:lang }} kg, space {{ trip.totals.space_percent }}% full{% endif %}</p></div>
+  </section>
+  {% endwith %}{% endif %}
+  {% if later %}<h2>{% if bn %}তারপর{% else %}After that{% endif %}</h2>
+  <ol class="trips">{% for trip in later %}{% include "hub/row.html" %}{% endfor %}</ol>{% endif %}
+  {% if gone %}<h2>{% if bn %}চলে গেছে{% else %}Already left{% endif %}</h2>
+  <ol class="trips gone">{% for trip in gone %}{% include "hub/row.html" %}{% endfor %}</ol>{% endif %}
+</main>
+{% endblock %}

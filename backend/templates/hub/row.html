@@ -1,0 +1,6 @@
+{% load hub %}<li><a href="{% url "hub-trip" trip.id %}">
+  <b class="time">{{ trip.clock }}</b>
+  <span class="truck">{{ trip.truck.number }} <span>{{ trip.truck.name }}</span></span>
+  {% include "hub/route.html" %}
+  <span class="load">{% if bn %}{{ trip.totals.kg|digits:lang }} কেজি, জায়গা {{ trip.totals.space_percent|digits:lang }}% ভরা{% else %}{{ trip.totals.kg|digits:lang }} kg, space {{ trip.totals.space_percent }}% full{% endif %}{% include "hub/sample.html" %}</span>
+</a></li>

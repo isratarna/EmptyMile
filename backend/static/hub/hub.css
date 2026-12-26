@@ -1,0 +1,143 @@
+/* The hub operator's pages. Colours, font and the truck's "arrive" come from brand.css. */
+.hub { box-sizing: border-box; margin: 0; min-height: 100vh; background: #000; color: #fff; font: 18px/1.4 var(--font); }
+.hub *, .hub ::before { box-sizing: inherit; }
+.hub a { color: inherit; }
+.hub :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.hub header { display: flex; justify-content: space-between; align-items: center; gap: 1em; padding: 2vh 5vw; }
+.hub .logo { display: block; height: 38px; }
+.hub ol { list-style: none; margin: 0; padding: 0; }
+.hub em { display: inline-block; margin-left: .6em; padding: .25em .6em .1em; border: 1px solid #fff; border-radius: 99px; font-size: .75rem; font-style: normal; font-weight: 500; line-height: 1.3; letter-spacing: 0; vertical-align: middle; white-space: nowrap; }
+.hub h1 { font-size: clamp(34px, 6vw, 60px); font-weight: 760; line-height: 1.2; margin: .5em 0; }
+.hub h2 { margin: 2em 0 .5em; font-size: 1.35rem; font-weight: 760; line-height: 1.2; }
+
+/* buttons, as on the landing page */
+.hub button, .hub .pill { padding: .7em 1.1em .5em; border: 1px solid #ffffff66; border-radius: 99px; background: #000; color: #fff; font: 600 .95rem/1.2 var(--font); text-decoration: none; cursor: pointer; }
+.hub button:hover:not(:disabled), .hub .pill:hover, .hub button[aria-pressed=true] { border-color: #fff; background: #fff; color: #000; }
+.hub button:disabled { color: #a5a5a5; cursor: default; }
+.hub .button { display: inline-block; padding: .85em 1.6em .65em; border-radius: 99px; background: var(--gold); color: #000; font-weight: 600; font-size: 1.15rem; line-height: 1.2; text-decoration: none; text-align: center; }
+.hub .button:hover { background: #fff; }
+
+/* the trip as a line with a circle for each stop */
+.route { display: flex; overflow-x: auto; }
+.route li { flex: 1 0 74px; position: relative; padding-top: 34px; text-align: center; font-weight: 600; line-height: 1.25; }
+.route li::before { content: ""; position: absolute; top: 12px; left: -50%; width: 100%; border-top: 2px solid #fff; }
+.route li:first-child::before { display: none; }
+.route i { position: absolute; z-index: 1; top: 0; left: 50%; translate: -50%; width: 26px; height: 26px; border: 2px solid #fff; border-radius: 50%; background: #000; font: 700 15px/24px var(--font); text-align: center; }
+.route li:first-child i { top: 6px; width: 14px; height: 14px; background: #fff; }
+
+/* the load from above */
+.above { display: block; width: 100%; font: 700 .2px var(--font); }
+.above rect { fill: #000; stroke: #fff; stroke-width: .02; }
+.above .cab { fill: none; stroke: #fff; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.above text { fill: #fff; text-anchor: middle; dominant-baseline: central; }
+
+/* ---------- today's trips ---------- */
+.day { width: min(60rem, 90vw); margin: 0 auto; padding-bottom: 10vh; }
+.day .road { display: flex; justify-content: space-between; align-items: end; gap: 0 2em; margin-bottom: 2em; border-bottom: 3px solid #fff; overflow-x: clip; }
+.day .road h1 { margin: 0 0 .4em; }
+.day .road img { flex: none; width: clamp(200px, 26vw, 320px); margin-left: auto; translate: 0 5.5%; animation: arrive 1.4s cubic-bezier(.2, .8, .2, 1); }
+.next { display: grid; grid-template-columns: 1fr 1.1fr; gap: 1.6em 3em; align-items: center; padding: 1.3em clamp(1em, 4vw, 2em) 1.3em; border: 2px solid var(--gold); }
+.next > div { min-width: 0; }
+.next p { margin: 0; }
+.next .tag { display: flex; flex-wrap: wrap; align-items: center; gap: .3em .5em; font-weight: 600; }
+.next em { margin: 0; }
+.next .time { color: var(--gold); font-size: clamp(50px, 5.4vw, 68px); font-weight: 760; line-height: 1.2; margin-top: .1em; white-space: nowrap; }
+.next .truck > span { display: block; margin: 0; }
+.next .wait { font-weight: 600; }
+.next .truck { margin: .5em 0 1em; }
+.truck { font-size: 1.35rem; font-weight: 760; line-height: 1.25; }
+.truck > span { display: inline-block; margin-left: .5em; font-size: 1rem; font-weight: 400; }
+.next .above { margin: 1.2rem 0 .7rem; }
+.trips { border-bottom: 1px solid var(--line); }
+.trips a { display: grid; grid-template: "time truck" "time route" "time load" / 11rem 1fr; gap: .5em 2em; padding: 1.2em .6em 1em; border-top: 1px solid var(--line); text-decoration: none; }
+.trips a:hover { background: #fff; color: #000; }
+.trips a:hover :is(span, em) { color: inherit; border-color: currentColor; }
+.trips a:hover .route li::before { border-color: #000; } .trips a:hover .route i { border-color: #000; background: #fff; } .trips a:hover .route li:first-child i { background: #000; }
+.trips .time { grid-area: time; font-size: 1.9rem; font-weight: 760; line-height: 1.2; }
+.trips .truck { grid-area: truck; }
+.trips .route { grid-area: route; } .trips .load { grid-area: load; }
+.gone a { color: #a5a5a5; }
+
+/* ---------- one trip and its loading plan ---------- */
+.plan { display: grid; grid-template-columns: minmax(0, 1fr) min(29rem, 42vw); }
+.stage { position: sticky; top: 0; height: 100vh; margin-top: -76px; padding-top: 76px; background: #000; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s; touch-action: pan-y; cursor: grab; }
+.stage canvas:active { cursor: grabbing; }
+.stage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#000, transparent 9%, transparent 91%, #000), linear-gradient(90deg, transparent 93%, #000); pointer-events: none; } /* the lit road fades into the page */
+.stage .above { position: absolute; inset: 0; margin: auto; width: 88%; max-height: 80%; }
+.stage .above g rect { fill: var(--stop); }
+.stage .above text { fill: var(--ink); }
+.ready canvas { opacity: 1; } .ready .above { display: none; }
+.looks { position: absolute; z-index: 1; left: 0; right: 0; bottom: 18px; display: flex; justify-content: center; gap: 8px; }
+.hub > header { position: relative; z-index: 2; }
+.plan .panel { padding: 0 max(1.4rem, 3vw) 10vh 1.4rem; }
+.plan h1 { margin: .2em 0 .8em; font-size: clamp(25px, 2.6vw, 34px); }
+.plan h1 > span { display: block; margin-top: .3em; font-size: 1rem; font-weight: 400; }
+.stops { padding-top: 6px; } /* room for the bigger circle of a chosen stop */
+.stops button { position: static; width: 100%; padding: 0 .2em; border: 0; border-radius: 0; background: none; font-size: 1rem; line-height: 1.25; }
+.stops button::after { content: ""; position: absolute; inset: 0; } /* the whole stop can be tapped */
+.stops i { background: var(--stop, #000); color: var(--ink); }
+.stops small { display: block; font-size: .82em; font-weight: 400; }
+.stops button:hover:not(:disabled), .stops button[aria-pressed=true] { background: none; color: #fff; text-decoration: underline; text-underline-offset: .25em; }
+.stops button[aria-pressed=true] i { scale: 1.35; }
+
+.lead { position: sticky; top: 0; z-index: 1; padding-top: 1.2em; background: #000; }
+.now { padding: 1em 1.1em .8em; border: 2px solid #fff; }
+.now.gold { border-color: var(--gold); background: var(--gold); color: #000; }
+.now p { margin: .3em 0 0; }
+.now strong { font-size: 1.5rem; font-weight: 760; line-height: 1.2; }
+.now .count { margin: 0 0 .2em; font-weight: 600; }
+.now b { display: none; }
+.now .where { font-weight: 600; font-size: 1.1rem; }
+.count + div > span { display: block; margin-top: .15em; }
+.to span { white-space: nowrap; }
+.to i { display: inline-block; width: 1.55em; height: 1.55em; border: 1.5px solid #fff; border-radius: 50%; background: var(--stop); color: var(--ink); font: 700 .85em/1.45em var(--font); text-align: center; }
+.gold .to i { border-color: #000; }
+
+.go { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; padding: 14px 0; background: #000; }
+.go button { padding: .95em 1.2em .75em; }
+.go .on { border-color: #fff; background: #fff; color: #000; }
+.go .on:hover { background: #000 !important; color: #fff !important; }
+.go.start { grid-template-columns: 1fr; } .go.end { grid-template-columns: auto 1fr; } .go.start .back, .go.start input, .go.end input { display: none; }
+.go.start .on { border-color: var(--gold); background: var(--gold); color: #000; font-size: 1.15rem; }
+.go.start .on:hover { background: #fff !important; color: #000 !important; }
+.go input { --done: 0; width: 100%; height: 44px; margin: 0; background: none; appearance: none; cursor: pointer; }
+.go input::-webkit-slider-runnable-track { height: 3px; background: linear-gradient(90deg, #fff calc(var(--done) * 100%), #ffffff59 0); }
+.go input::-moz-range-track { height: 3px; background: linear-gradient(90deg, #fff calc(var(--done) * 100%), #ffffff59 0); }
+.go input::-webkit-slider-thumb { appearance: none; width: 24px; height: 24px; margin-top: -10.5px; border: 2px solid #000; border-radius: 50%; background: var(--gold); outline: 2px solid #fff; outline-offset: -1px; }
+.go input::-moz-range-thumb { width: 20px; height: 20px; border: 2px solid #000; border-radius: 50%; background: var(--gold); outline: 2px solid #fff; outline-offset: -1px; }
+.go input.idle::-webkit-slider-thumb { background: #fff; } .go input.idle::-moz-range-thumb { background: #fff; }
+.aloud { margin-bottom: 14px; }
+.plan .note { margin: 0 0 .8em; font-size: .95rem; }
+
+.steps { border-bottom: 1px solid var(--line); }
+.steps button { display: grid; grid-template-columns: 2.4rem 1fr; width: 100%; padding: .9em .4em .7em; border: 0; border-top: 1px solid var(--line); border-radius: 0; font-weight: 400; font-size: 1rem; line-height: 1.35; text-align: left; }
+.steps button > b { grid-row: 1 / 5; font-size: 1.5rem; font-weight: 760; line-height: 1.15; }
+.steps button > :not(b) { grid-column: 2; margin-top: .1em; }
+.steps strong { font-weight: 700; }
+.steps button[aria-current] > b { width: 1.9rem; height: 1.9rem; margin-top: -.15rem; padding-top: .12em; background: var(--gold); color: #000; text-align: center; }
+.steps button:hover .to i { border-color: #000; }
+
+.plan dl { margin: 0; border-bottom: 1px solid var(--line); }
+.plan dl div { display: flex; justify-content: space-between; gap: 1em; padding: .8em 0 .6em; border-top: 1px solid var(--line); }
+.plan dd { margin: 0; font-weight: 600; text-align: right; }
+
+@media (max-width: 860px) {
+  .hub header { padding: 12px 5vw; } .hub .logo { height: 32px; } .hub .pill { font-size: .85rem; }
+  .trips a { grid-template: "time" "truck" "route" "load"; padding-inline: 0; }
+  .truck > span { display: block; margin: .1em 0 0; }
+  .next { grid-template-columns: minmax(0, 1fr); }
+  .day .road { display: block; }
+  /* the title, the truck, the step and its buttons fit one screen; the rest is below */
+  .plan { display: flex; flex-direction: column; padding: 0 5vw 110px; }
+  .plan .panel { display: contents; }
+  .plan h1 { order: -3; margin: 0 0 .5em; font-size: 23px; } .plan h1 > span { margin-top: 0; font-size: .92rem; }
+  .stage { order: -2; position: relative; height: 40svh; min-height: 260px; margin: 0 -5vw; padding: 0; }
+  .lead { order: -1; position: static; padding-top: 0; }
+  .looks { bottom: 10px; gap: 6px; } .looks button { padding: .6em .8em .4em; font-size: .85rem; }
+  .now { padding: .8em 1em .6em; } .now strong { font-size: 1.35rem; }
+  .go { position: fixed; z-index: 3; left: 0; right: 0; bottom: 0; padding: 12px 5vw; }
+  .aloud { margin: 14px 0 0; }
+  .plan .stops { margin-top: 2em; }
+}
+@media (prefers-reduced-motion: reduce) { .day .road img { animation: none; } .stage canvas { transition: none; } }

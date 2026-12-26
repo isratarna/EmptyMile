@@ -1,0 +1,4 @@
+<ol class="route">
+<li><i></i>{% if bn %}গাবতলী{% else %}Gabtoli{% endif %}</li>
+{% for stop in trip.stops %}<li><i>{{ stop.number }}</i>{{ stop.name }}</li>
+{% endfor %}</ol>

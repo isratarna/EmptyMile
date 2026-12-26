@@ -1,0 +1,21 @@
+{% load static %}<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{% endblock %} | EmptyMile</title>
+<link rel="icon" href="{% static "landing/img/icon.svg" %}" type="image/svg+xml">
+{# before the style files: Chrome stops the change of page if it does not know this yet #}
+<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+<link rel="stylesheet" href="{% static "brand.css" %}">
+<link rel="stylesheet" href="{% static "hub/hub.css" %}">
+{% block script %}{% endblock %}
+</head>
+<body class="hub">
+<header>
+  <a href="{% url "hub" %}"><img class="logo" src="{% static "landing/img/logo.svg" %}" alt="EmptyMile"></a>
+  {% block corner %}<a class="pill" href="{% url "account" %}">{% if bn %}আমার অ্যাকাউন্ট{% else %}My account{% endif %}</a>{% endblock %}
+</header>
+{% block content %}{% endblock %}
+</body>
+</html>

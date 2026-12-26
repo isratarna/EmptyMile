@@ -6,6 +6,7 @@
 {% block truck %}{% if approval == "approved" %}{% static "landing/img/painted-truckfull.webp" %}{% else %}{% static "landing/img/painted-truckempty.webp" %}{% endif %}{% endblock %}
 {% block heading %}স্বাগতম, {{ user.name }} <span lang="en">Welcome</span>{% endblock %}
 {% block content %}
+{% if approval == "approved" and user.role in "hub admin" %}<p><a class="main" href="{% url "hub" %}">আজকের ট্রিপ <span lang="en">Today's trips</span></a></p>{% endif %}
 {% if papers %}
 <p class="note">{% if approval == "approved" %}আপনার কাগজ অনুমোদিত। সব কাজ করতে পারবেন। <span lang="en">Your papers are approved. You can use everything.</span>
 {% elif approval == "waiting" %}অ্যাডমিন আপনার কাগজ দেখছেন। পরে আবার আসুন। <span lang="en">An admin is checking your papers. Please come back later.</span>
