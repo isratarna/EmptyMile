@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django.templatetags.static import static
-from django.urls import path
+from django.urls import include, path
 from django.views.generic import RedirectView
 
 from .views import health
@@ -13,4 +13,5 @@ urlpatterns = [
     path("", RedirectView.as_view(url=static("landing/index.html"))),
     path("admin/", admin.site.urls),
     path("api/health/", health),
+    path("", include("accounts.urls")),
 ]

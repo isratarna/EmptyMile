@@ -1,0 +1,23 @@
+{% extends "accounts/base.html" %}
+{% block title %}Enter the code{% endblock %}
+{% block stop %}stop-2{% endblock %}
+{% block step %}<p class="step">ধাপ ২/৩ <span lang="en">Step 2 of 3</span></p>{% endblock %}
+{% block heading %}কোডটা লিখুন <span lang="en">Enter the code</span>{% endblock %}
+{% block content %}
+<p class="hint">{{ phone }} নম্বরের হোয়াটসঅ্যাপ দেখুন। কোড ১০ মিনিট চলবে। <span lang="en">Look in WhatsApp on {{ phone }}. The code works for 10 minutes.</span></p>
+<form method="post">
+  {% csrf_token %}
+  <div class="field">
+    <label for="id_code">৬ সংখ্যার কোড <span lang="en">6-digit code</span></label>
+    <div class="six">{{ form.code }}</div>
+    {{ form.code.errors }}
+  </div>
+  <button class="main">এগিয়ে যান <span lang="en">Continue</span></button>
+</form>
+<form class="links" method="post" action="{% url flow %}">
+  {% csrf_token %}
+  <input type="hidden" name="phone" value="{{ phone }}">
+  <button data-wait="{{ wait }}">আবার পাঠান <span lang="en">Send again</span> <b></b></button>
+  <a href="{% url flow %}">নম্বর বদলান <span lang="en">Change number</span></a>
+</form>
+{% endblock %}

@@ -1,6 +1,8 @@
 from django.contrib.auth.models import AbstractBaseUser, BaseUserManager, PermissionsMixin
 from django.db import models
 
+from .phones import PhoneField
+
 
 class UserManager(BaseUserManager):
     def create_user(self, phone, password=None, **fields):
@@ -27,7 +29,7 @@ class User(AbstractBaseUser, PermissionsMixin):
         HUB = "hub", "Hub operator"
         ADMIN = "admin", "Admin"
 
-    phone = models.CharField(max_length=20, unique=True)
+    phone = PhoneField(max_length=20, unique=True)
     name = models.CharField(max_length=100)
     role = models.CharField(max_length=10, choices=Role)
     is_active = models.BooleanField(default=True)
@@ -44,3 +46,14 @@ class User(AbstractBaseUser, PermissionsMixin):
 
     def get_short_name(self):
         return self.name
+
+
+class PhoneCode(models.Model):
+    """The last one-time code sent to a phone. One row per phone, so locking it stops two requests at once."""
+
+    phone = PhoneField(max_length=20, unique=True)
+    code_hash = models.CharField(max_length=64)
+    sent_at = models.DateTimeField()
+    tries = models.PositiveSmallIntegerField(default=0)
+    hour_started = models.DateTimeField()
+    sends = models.PositiveSmallIntegerField("codes sent in that hour", default=0)

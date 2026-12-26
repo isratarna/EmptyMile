@@ -1,0 +1,18 @@
+{% extends "accounts/base.html" %}
+{% load static %}
+{% block title %}Log in{% endblock %}
+{% block stop %}{% if not form.errors %}arrive{% endif %}{% endblock %}
+{% block truck %}{% static "landing/img/painted-truckfull.webp" %}{% endblock %}
+{% block heading %}লগ ইন <span lang="en">Log in</span>{% endblock %}
+{% block content %}
+<form method="post">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ next }}">
+  {{ form.non_field_errors }}
+  {% include "accounts/field.html" with field=form.username bn="মোবাইল নম্বর" en="Phone number" %}
+  {% include "accounts/field.html" with field=form.password bn="পাসওয়ার্ড" en="Password" %}
+  <button class="main">লগ ইন করুন <span lang="en">Log in</span></button>
+</form>
+<p class="links"><a href="{% url "reset" %}">পাসওয়ার্ড ভুলে গেছেন? <span lang="en">Forgot password?</span></a>
+<a href="{% url "signup" %}">নতুন অ্যাকাউন্ট খুলুন <span lang="en">Sign up</span></a></p>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "accounts/base.html" %}
+{% block title %}{% if flow == "signup" %}Sign up{% else %}Reset password{% endif %}{% endblock %}
+{% block stop %}{% if not form.errors %}arrive{% endif %}{% endblock %}
+{% block step %}<p class="step">ধাপ ১/৩ <span lang="en">Step 1 of 3</span></p>{% endblock %}
+{% block heading %}{% if flow == "signup" %}অ্যাকাউন্ট খুলুন <span lang="en">Sign up</span>{% else %}নতুন পাসওয়ার্ড নিন <span lang="en">Reset password</span>{% endif %}{% endblock %}
+{% block content %}
+<form method="post">
+  {% csrf_token %}
+  {% include "accounts/field.html" with field=form.phone bn="মোবাইল নম্বর" en="Phone number" %}
+  <p class="hint">এই নম্বরের হোয়াটসঅ্যাপে একটা কোড যাবে। <span lang="en">We send a code to this number on WhatsApp.</span></p>
+  <button class="main">কোড পাঠান <span lang="en">Send code</span></button>
+</form>
+<p class="links"><a href="{% url "login" %}">অ্যাকাউন্ট আছে? লগ ইন <span lang="en">Have an account? Log in</span></a></p>
+{% endblock %}

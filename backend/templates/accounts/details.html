@@ -1,0 +1,19 @@
+{% extends "accounts/base.html" %}
+{% block title %}About you{% endblock %}
+{% block stop %}stop-3{% endblock %}
+{% block step %}<p class="step">ধাপ ৩/৩ <span lang="en">Step 3 of 3</span></p>{% endblock %}
+{% block heading %}আপনার কথা বলুন <span lang="en">About you</span>{% endblock %}
+{% block content %}
+<form method="post">
+  {% csrf_token %}
+  {% include "accounts/field.html" with field=form.name bn="নাম" en="Name" %}
+  <fieldset class="field">
+    <legend>আপনি কী করেন? <span lang="en">What do you do?</span></legend>
+    {% for radio in form.role %}<label class="role">{{ radio.tag }} <span>{{ radio.choice_label }}</span></label>{% endfor %}
+    {{ form.role.errors }}
+  </fieldset>
+  {% include "accounts/field.html" with field=form.password bn="পাসওয়ার্ড দিন" en="Choose a password" %}
+  <p class="hint">অন্তত ৮ অক্ষর, শুধু সংখ্যা নয়। <span lang="en">At least 8 characters, and not only numbers.</span></p>
+  <button class="main">অ্যাকাউন্ট খুলুন <span lang="en">Sign up</span></button>
+</form>
+{% endblock %}

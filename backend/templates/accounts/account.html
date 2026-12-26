@@ -1,0 +1,13 @@
+{% extends "accounts/base.html" %}
+{% load static %}
+{% block title %}My account{% endblock %}
+{% block stop %}stop-3{% endblock %}
+{% block truck %}{% static "landing/img/painted-truckfull.webp" %}{% endblock %}
+{% block heading %}স্বাগতম, {{ user.name }} <span lang="en">Welcome</span>{% endblock %}
+{% block content %}
+<dl>
+  <div><dt>মোবাইল নম্বর <span lang="en">Phone</span></dt><dd>{{ user.phone }}</dd></div>
+  <div><dt>কাজ <span lang="en">Role</span></dt><dd>{{ role }}</dd></div>
+</dl>
+<form class="links" method="post" action="{% url "logout" %}">{% csrf_token %}<button>লগ আউট <span lang="en">Log out</span></button></form>
+{% endblock %}

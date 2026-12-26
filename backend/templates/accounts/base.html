@@ -1,0 +1,23 @@
+{% load static %}<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{% endblock %} | EmptyMile</title>
+<link rel="icon" href="{% static "landing/img/icon.svg" %}" type="image/svg+xml">
+<link rel="stylesheet" href="{% static "brand.css" %}">
+<link rel="stylesheet" href="{% static "accounts.css" %}">
+<script type="module" src="{% static "accounts.js" %}"></script>
+</head>
+<body class="gate">
+<a href="/"><img class="logo" src="{% static "landing/img/logo.svg" %}" alt="EmptyMile, home page"></a>
+<main>
+  {# The truck moves along the road, one stop for each step. #}
+  <div class="road {% block stop %}{% endblock %}"><img src="{% block truck %}{% static "landing/img/painted-truckempty.webp" %}{% endblock %}" alt=""><i></i><i></i><i></i></div>
+  {% block step %}{% endblock %}
+  <h1>{% block heading %}{% endblock %}</h1>
+  {% for message in messages %}<p class="note" role="status">{{ message }}</p>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

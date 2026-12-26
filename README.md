@@ -338,8 +338,30 @@ In `.env`, replace `YOUR_PASSWORD` with your PostgreSQL password. The `.env` fil
 | Open this | You see |
 |---|---|
 | http://localhost:8000/ | The landing page |
+| http://localhost:8000/signup/ | Sign up. `/login/` and `/reset/` are next to it |
 | http://localhost:8000/admin/ | The admin panel. Log in with the phone and password from `createsuperuser` |
+| http://localhost:8000/api/me/ | Who is logged in: name, phone and role. 403 when nobody is |
 | http://localhost:8000/api/health/ | `{"status": "ok", "database": "ok"}` when the server and the database both work |
+
+**Try sign up without WhatsApp.** Put `DEMO_MODE=True` in `.env` and start the server again. The fake numbers `01000000000` to `01000000099` now get the code `123456`, and nothing is sent. Real numbers never get `123456`.
+
+<details>
+<summary><b>💬 Send real codes on WhatsApp</b></summary>
+
+WhatsApp's free test number sends to 5 chosen phones.
+
+1. Make an app at [developers.facebook.com](https://developers.facebook.com/apps) and add WhatsApp to it.
+2. On the "API Setup" page, add each phone to the "To" list. Copy the temporary access token and the "Phone number ID".
+3. Put them in `.env` as `WHATSAPP_TOKEN` and `WHATSAPP_PHONE_ID`, and start the server again.
+4. From each phone, send any message to the test number. WhatsApp delivers our plain text only for 24 hours after that.
+
+The temporary token stops working soon. For a longer one, make a "system user" in Meta's Business Settings.
+
+To reach phones that have not written first, Meta must approve an "authentication" template with a "Copy code" button, in English (US). Then put its name in `WHATSAPP_TEMPLATE`.
+
+If no code arrives, look at the server window. A message that WhatsApp refused is explained there. If nothing is there either, write to the test number again: WhatsApp can accept a message and still not deliver it.
+
+</details>
 
 **Run the tests** with `.venv\Scripts\python manage.py test`. GitHub runs the same tests on every push and pull request.
 

@@ -6,7 +6,14 @@ BACKEND_DIR = Path(__file__).resolve().parent.parent
 LANDING_DIR = BACKEND_DIR.parent / "landing"
 
 # Secrets and anything that differs between computers come from .env, never from this file.
-env = environ.Env(DEBUG=(bool, False), ALLOWED_HOSTS=(list, []))
+env = environ.Env(
+    DEBUG=(bool, False),
+    ALLOWED_HOSTS=(list, []),
+    DEMO_MODE=(bool, False),
+    WHATSAPP_TOKEN=(str, ""),
+    WHATSAPP_PHONE_ID=(str, ""),
+    WHATSAPP_TEMPLATE=(str, ""),
+)
 env.read_env(BACKEND_DIR / ".env")
 
 SECRET_KEY = env("SECRET_KEY")
@@ -67,8 +74,21 @@ AUTH_PASSWORD_VALIDATORS = [
     )
 ]
 
+# One login for the pages, the admin panel and the API: a cookie that scripts in the page cannot read.
+LOGIN_URL = "login"
+LOGIN_REDIRECT_URL = "account"
+LOGOUT_REDIRECT_URL = "login"
+SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = not DEBUG  # online, the cookies travel only over HTTPS
+
+# Fake numbers (01000000000 to 01000000099) get the code 123456, and nothing is sent. Anyone can guess it.
+DEMO_MODE = env("DEMO_MODE")
+WHATSAPP_TOKEN = env("WHATSAPP_TOKEN")
+WHATSAPP_PHONE_ID = env("WHATSAPP_PHONE_ID")
+WHATSAPP_TEMPLATE = env("WHATSAPP_TEMPLATE")
+
 # The API answers in JSON only, and every address needs a login unless the view says otherwise.
 REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": ["rest_framework.authentication.SessionAuthentication"],
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
 }
