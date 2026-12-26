@@ -1,0 +1,59 @@
+/* Django's admin panel in EmptyMile's look: black and white, gold only for the main button. */
+:root {
+  color-scheme: dark;
+  --primary: #fff; --primary-fg: #000; --secondary: #000; --accent: #fff;
+  --body-fg: #fff; --body-bg: #000; --body-quiet-color: var(--grey); --body-medium-color: var(--grey); --body-loud-color: #fff;
+  --header-color: #fff; --header-branding-color: #fff; --header-bg: #000; --header-link-color: #fff;
+  --breadcrumbs-fg: var(--grey); --breadcrumbs-link-fg: #fff; --breadcrumbs-bg: #000;
+  --link-fg: #fff; --link-hover-color: #fff; --link-selected-fg: #fff;
+  --hairline-color: var(--line); --border-color: #ffffff80; --error-fg: #fff;
+  --message-success-bg: #000; --message-warning-bg: #000; --message-error-bg: #000;
+  --darkened-bg: #000; --selected-bg: #262626; --selected-row: #262626;
+  --button-fg: #fff; --button-bg: #000; --button-hover-bg: #fff;
+  --default-button-bg: var(--gold); --default-button-hover-bg: #fff;
+  --close-button-bg: #000; --close-button-hover-bg: #fff; --delete-button-bg: #000; --delete-button-hover-bg: #fff;
+  --font-family-primary: var(--font);
+}
+body { font-size: 1rem; }
+#content h1 { font-size: 2.4rem; font-weight: 760; line-height: 1; letter-spacing: -.02em; }
+:focus-visible { outline: 2px solid var(--focus) !important; outline-offset: 2px; }
+#content a:not(.button, .addlink, .historylink):hover { text-decoration: underline; }
+
+#header { padding: 14px 40px; border-bottom: 2px solid #fff; }
+#site-name img { display: block; }
+#user-tools, #logout-form button { text-transform: none; font-size: .9rem; letter-spacing: 0; }
+div.breadcrumbs { border-bottom: 1px solid var(--line); }
+
+/* flat boxes and thin lines */
+.module h2, .module caption, .inline-group h2, #changelist-filter h2 { background: #000; border-bottom: 2px solid #fff; padding-left: 0; font-size: 1.1rem; font-weight: 700; text-transform: none; letter-spacing: 0; }
+.module caption a.section { color: #fff; }
+thead th, thead td { background: #000; font-size: .85rem; text-transform: none; }
+input:not([type=submit], [type=button], [type=checkbox], [type=radio]), select, textarea { background: #000; color: #fff; border: 2px solid #fff !important; border-radius: 0 !important; }
+select:not([multiple]) { height: auto !important; padding: 7px 8px 5px; }
+input[type=checkbox], input[type=radio] { accent-color: #fff; }
+
+/* pill buttons, the main one gold */
+.button, input[type=submit], input[type=button], .submit-row input, button.button, #changelist .actions .button, #changelist-search input[type=submit], .object-tools a:link, .object-tools a:visited, a.deletelink:link, a.deletelink:visited, a.closelink:link, a.closelink:visited {
+  height: auto; padding: 10px 18px 8px; border: 1px solid #ffffff66; border-radius: 99px; background: #000; color: #fff; box-shadow: none; font-size: .95rem; font-weight: 600; line-height: 1; text-transform: none; letter-spacing: 0; }
+.button.default, input[type=submit].default, .login .submit-row input, .object-tools a.addlink:link, .object-tools a.addlink:visited { background: var(--gold); border-color: var(--gold); color: #000; }
+.button:hover, input[type=submit]:hover, .submit-row input:hover, #changelist .actions .button:hover, #changelist-search input[type=submit]:hover, .object-tools a:link:hover, .object-tools a:visited:hover, a.deletelink:link:hover, a.closelink:link:hover { background: #fff; border-color: #fff; color: #000; text-decoration: none; }
+
+/* words instead of Django's coloured icons */
+.addlink, .changelink, .viewlink, .hidelink, .deletelink, .object-tools a.addlink, .object-tools a.viewsitelink { background-image: none !important; }
+.addlink, .changelink, .viewlink, .hidelink { padding-left: 0; text-decoration: underline; text-underline-offset: .2em; }
+.object-tools a.addlink { text-decoration: none; }
+img[src*="/admin/img/"] { filter: grayscale(1) brightness(2); }
+.messagelist li, .errornote { background: #000 !important; border: 2px solid #fff !important; padding: 12px 16px 10px !important; margin: 12px 40px; font-weight: 600; }
+.errornote { margin: 0 0 16px; }
+.errorlist li::before { content: "! "; font-weight: 800; }
+
+/* log in: the painted truck arrives above the form */
+.login #container { width: min(26rem, 88vw); min-width: 0; margin: 7vh auto; border: 0; overflow: visible; }
+.login #header { border: 0; justify-content: flex-start; padding: 0; }
+.login #main { display: block; overflow: visible; }
+.login #main::before { content: ""; display: block; height: 190px; border-bottom: 3px solid #fff; background: url(landing/img/painted-truckfull.webp) 0 calc(100% + 10px) / contain no-repeat; animation: arrive 1.4s cubic-bezier(.2, .8, .2, 1); }
+.login #content { padding: 24px 0; }
+.login .submit-row { background: none; border: 0; text-align: left; }
+.login .submit-row input { width: 100%; padding: 15px 18px 12px; font-size: 1.05rem; text-transform: none !important; }
+.login { overflow-x: hidden; }
+@media (prefers-reduced-motion: reduce) { .login #main::before { animation: none; } }

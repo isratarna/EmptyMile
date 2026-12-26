@@ -1,0 +1,21 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}No road goes here{% endblock %} | EmptyMile</title>
+<link rel="icon" href="{% static "landing/img/icon.svg" %}" type="image/svg+xml">
+<link rel="stylesheet" href="{% static "brand.css" %}">
+</head>
+<body class="lost">
+<a href="/"><img class="logo" src="{% static "landing/img/logo.svg" %}" alt="EmptyMile, home page"></a>
+<main>
+  <p class="code">{% block code %}<b>4</b><b>0</b><b>4</b>{% endblock %}</p>
+  <h1>{% block heading %}No road goes here.{% endblock %}</h1>
+  <p lang="bn">{% block bangla %}এই রাস্তা কোথাও যায় না।{% endblock %}</p>
+  <p>{% block help %}The page was moved, or the link is wrong.{% endblock %}</p>
+  <a class="button" href="/">Take me home</a>
+</main>
+<div class="road"><img src="{% static "landing/img/painted-truckempty.webp" %}" alt=""></div>
+</body>
+</html>

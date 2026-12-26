@@ -6,6 +6,7 @@
 
 <p>
   <img src="https://img.shields.io/badge/status-proposal-f0883e?style=for-the-badge" alt="Status: proposal"/>
+  <a href="https://github.com/isratarna/EmptyMile/actions/workflows/tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/isratarna/EmptyMile/tests.yml?branch=main&style=for-the-badge&label=tests" alt="Result of the automatic tests"/></a>
   <img src="https://img.shields.io/badge/region-Bangladesh%20%F0%9F%87%A7%F0%9F%87%A9-006a4e?style=for-the-badge" alt="Region: Bangladesh"/>
   <img src="https://img.shields.io/badge/SDG-9%20%C2%B7%2012%20%C2%B7%2013-3a86ff?style=for-the-badge" alt="SDG 9, 12, 13"/>
 </p>
@@ -17,7 +18,7 @@
   <img src="https://img.shields.io/badge/OSRM-OpenStreetMap-7EBC6F?logo=openstreetmap&logoColor=white" alt="OSRM"/>
 </p>
 
-**[The problem](#-the-problem)** · **[Hub network](#%EF%B8%8F-hub-network)** · **[Algorithm](#-the-algorithm)** · **[Experiment](#-experiment)** · **[Tech](#%EF%B8%8F-technology)** · **[Roadmap](#%EF%B8%8F-roadmap)** · **[Full proposal](EmptyMile.md)**
+**[The problem](#-the-problem)** · **[Hub network](#%EF%B8%8F-hub-network)** · **[Algorithm](#-the-algorithm)** · **[Experiment](#-experiment)** · **[Tech](#%EF%B8%8F-technology)** · **[Run it](#-run-it-on-your-computer)** · **[Roadmap](#%EF%B8%8F-roadmap)** · **[Full proposal](EmptyMile.md)**
 
 </div>
 
@@ -291,6 +292,69 @@ flowchart LR
 | Frontend | React installable web app, Bangla first | Owners and drivers use phones |
 | Loading view | Three.js | 3D plan coloured by stop, step-by-step order |
 | Payment | bKash / Nagad sandbox | Local mobile payments |
+
+---
+
+## 🚀 Run it on your computer
+
+These steps are for Windows and PowerShell. On Mac or Linux, use `python3` instead of `py`, and `.venv/bin/python` instead of `.venv\Scripts\python`.
+
+**1. Install Python and PostgreSQL** (only once). Any Python from 3.10 to 3.14 works.
+
+```powershell
+winget install Python.Python.3.12
+winget install PostgreSQL.PostgreSQL.17 --interactive
+```
+
+The PostgreSQL installer asks you to choose a password. Remember it for step 3. Keep the port as `5432`, and skip "Stack Builder" at the end. Then close PowerShell and open it again.
+
+**2. Get the code and its packages**
+
+```powershell
+git clone https://github.com/isratarna/EmptyMile.git
+cd EmptyMile\backend
+py -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+```
+
+**3. Make the database and your settings file**
+
+```powershell
+& "C:\Program Files\PostgreSQL\17\bin\createdb.exe" -U postgres emptymile
+Copy-Item .env.example .env
+notepad .env
+```
+
+In `.env`, replace `YOUR_PASSWORD` with your PostgreSQL password. The `.env` file stays on your computer; Git ignores it.
+
+**4. Fill the database, make an admin account and start**
+
+```powershell
+.venv\Scripts\python manage.py migrate
+.venv\Scripts\python manage.py createsuperuser
+.venv\Scripts\python manage.py runserver
+```
+
+| Open this | You see |
+|---|---|
+| http://localhost:8000/ | The landing page |
+| http://localhost:8000/admin/ | The admin panel. Log in with the phone and password from `createsuperuser` |
+| http://localhost:8000/api/health/ | `{"status": "ok", "database": "ok"}` when the server and the database both work |
+
+**Run the tests** with `.venv\Scripts\python manage.py test`. GitHub runs the same tests on every push and pull request.
+
+<details>
+<summary><b>🔧 If something goes wrong</b></summary>
+
+| Message | Fix |
+|---|---|
+| `Set the SECRET_KEY environment variable` | The `.env` file is missing. Do step 3 again |
+| `password authentication failed` | The password in `.env` is wrong. If it has `@`, `:`, `/` or `#`, write it URL-encoded (`@` is `%40`) |
+| `database "emptymile" does not exist` | Run the `createdb` line in step 3 |
+| `connection refused` | PostgreSQL is not running. Open the Windows "Services" app and start `postgresql-x64-17` |
+| `relation ... does not exist`, or a page breaks after `git pull` | Run `pip install -r requirements.txt` and `migrate` again |
+
+</details>
 
 ---
 

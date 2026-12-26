@@ -1,0 +1,20 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title }}{% endblock %}
+
+{# One fixed look, so Django's light and dark themes are left out. #}
+{% block dark-mode-vars %}{% endblock %}
+
+{# Last in the page head, so it wins over Django's own styles. #}
+{% block extrahead %}{{ block.super }}
+<link rel="icon" href="{% static "landing/img/icon.svg" %}" type="image/svg+xml">
+<link rel="stylesheet" href="{% static "brand.css" %}">
+<link rel="stylesheet" href="{% static "admin.css" %}">
+{% endblock %}
+
+{% block branding %}
+<div id="site-name"><a href="{% url "admin:index" %}"><img src="{% static "landing/img/logo.svg" %}" alt="{{ site_header }}" height="44"></a></div>
+{% endblock %}
+
+{% block nav-global %}{% endblock %}

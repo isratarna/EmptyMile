@@ -1,0 +1,25 @@
+/* What the server's own pages share with the landing page. Values come from landing/page.css. */
+@font-face { font-family: "Anek Bangla"; src: url(landing/fonts/anek-bangla-bengali.woff2) format("woff2"); font-weight: 100 800; unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+200C-200D, U+20B9, U+25CC; }
+@font-face { font-family: "Anek Bangla"; src: url(landing/fonts/anek-bangla-latin.woff2) format("woff2"); font-weight: 100 800; unicode-range: U+0000-00FF, U+2000-206F, U+2190-2193; }
+:root { --gold: #ffd34d; --line: #ffffff2e; --grey: #c9c9c9; --focus: #ffc46b; --font: "Anek Bangla", system-ui, sans-serif; }
+
+/* the truck drives in once and stops on the road */
+@keyframes arrive { from { transform: translateX(-100vw); } }
+
+/* error pages */
+.lost { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: #000; color: #fff; font: 20px/1.4 var(--font); overflow-x: hidden; }
+.lost > a { margin: 3.4vh 5vw 0; align-self: flex-start; }
+.lost .logo { display: block; height: 44px; }
+.lost main { margin: auto 5vw; padding: 5vh 0; }
+.lost .code { display: flex; gap: 12px; margin: 0; }
+.lost .code b { width: 1.1em; padding: .2em 0 .06em; border: 2px solid #fff; text-align: center; font-size: clamp(56px, 8vw, 120px); line-height: 1; }
+.lost .code b:last-child { background: var(--gold); border-color: var(--gold); color: #000; }
+.lost h1 { margin: .5em 0 .2em; font-size: clamp(38px, 5vw, 84px); font-weight: 760; line-height: 1; letter-spacing: -.02em; }
+.lost main p:not(.code) { margin: .3em 0; color: var(--grey); }
+.lost [lang=bn] { font-size: 1.3em; }
+.lost .button { display: inline-block; margin-top: 1.2em; padding: .8em 1.4em .65em; border-radius: 99px; background: var(--gold); color: #000; font-weight: 600; line-height: 1; text-decoration: none; }
+.lost .button:hover { background: #fff; }
+.lost a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.lost .road { border-bottom: 3px solid #fff; margin-bottom: 7vh; }
+.lost .road img { display: block; width: clamp(230px, 30vw, 460px); margin: 0 5vw; translate: 0 5.5%; animation: arrive 1.4s cubic-bezier(.2, .8, .2, 1); }
+@media (prefers-reduced-motion: reduce) { .lost .road img { animation: none; } }

@@ -1,2 +1,6 @@
 .claude/settings.local.json
 reports/
+.env
+.venv/
+__pycache__/
+backend/staticfiles/
