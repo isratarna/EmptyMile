@@ -86,11 +86,12 @@ WHATSAPP_TOKEN = env("WHATSAPP_TOKEN")
 WHATSAPP_PHONE_ID = env("WHATSAPP_PHONE_ID")
 WHATSAPP_TEMPLATE = env("WHATSAPP_TEMPLATE")
 
-# The API answers in JSON only, and every address needs a login unless the view says otherwise.
+# The API answers in JSON only. Unless a view says otherwise, reading needs a login, and changing anything
+# also needs papers that an admin approved.
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": ["rest_framework.authentication.SessionAuthentication"],
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
-    "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
+    "DEFAULT_PERMISSION_CLASSES": ["accounts.permissions.IsApproved"],
 }
 
 LANGUAGE_CODE = "en-us"

@@ -1,0 +1,14 @@
+{# "Reject" comes first, so pressing Enter in the reason box can never approve. #}
+{% if has_change_permission %}
+<div class="submit-row">
+  <input type="submit" name="_reject" value="Reject">
+  <input type="submit" name="_approve" value="Approve" class="default">
+</div>
+<datalist id="reasons">
+  <option value="ছবি ঝাপসা। আবার তুলুন। The photo is blurry. Take it again."></option>
+  <option value="সব কোনা দেখা যায় না। Some corners are cut off."></option>
+  <option value="নাম মেলে না। The name does not match your account."></option>
+  <option value="কাগজের মেয়াদ শেষ। The paper is out of date."></option>
+  <option value="এটা অন্য কাগজ। This is a different paper."></option>
+</datalist>
+{% endif %}

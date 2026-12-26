@@ -38,6 +38,8 @@ input[type=checkbox], input[type=radio] { accent-color: #fff; }
 .button.default, input[type=submit].default, .login .submit-row input, .object-tools a.addlink:link, .object-tools a.addlink:visited { background: var(--gold); border-color: var(--gold); color: #000; }
 .button:hover, input[type=submit]:hover, .submit-row input:hover, #changelist .actions .button:hover, #changelist-search input[type=submit]:hover, .object-tools a:link:hover, .object-tools a:visited:hover, a.deletelink:link:hover, a.closelink:link:hover { background: #fff; border-color: #fff; color: #000; text-decoration: none; }
 
+.submit-row input.default { font-weight: 600; text-transform: none; }
+
 /* words instead of Django's coloured icons */
 .addlink, .changelink, .viewlink, .hidelink, .deletelink, .object-tools a.addlink, .object-tools a.viewsitelink { background-image: none !important; }
 .addlink, .changelink, .viewlink, .hidelink { padding-left: 0; text-decoration: underline; text-underline-offset: .2em; }
@@ -45,6 +47,7 @@ input[type=checkbox], input[type=radio] { accent-color: #fff; }
 img[src*="/admin/img/"] { filter: grayscale(1) brightness(2); }
 .messagelist li, .errornote { background: #000 !important; border: 2px solid #fff !important; padding: 12px 16px 10px !important; margin: 12px 40px; font-weight: 600; }
 .errornote { margin: 0 0 16px; }
+.paper-photo { box-sizing: border-box; display: block; width: 100%; max-width: 900px; border: 2px solid #fff; }
 .errorlist li::before { content: "! "; font-weight: 800; }
 
 /* log in: the painted truck arrives above the form */

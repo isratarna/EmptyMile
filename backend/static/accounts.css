@@ -53,7 +53,23 @@
 .gate .show { position: absolute; right: 0; top: -.35em; padding: .4em .8em .25em; font-size: .85rem; }
 .gate .links { margin: 1.8em 0 0; display: flex; flex-wrap: wrap; gap: .9em 1.6em; align-items: center; }
 
-.gate dl { margin: 0; border-bottom: 1px solid var(--line); }
+.gate .paper { display: grid; grid-template-columns: 1fr auto; gap: .2em 1em; margin: -2px 0 0; padding: .9em 1em .8em; border: 2px solid #fff; }
+.gate .paper h2 { margin: 0; font-size: 1.1rem; font-weight: 700; line-height: 1.3; }
+.gate .paper h2 span { display: block; }
+.gate .paper p { margin: 0; }
+.gate .paper .status { text-align: right; font-weight: 600; }
+.gate .paper .status span { display: block; }
+.gate .paper .reason, .gate .paper label, .gate .paper input, .gate .paper img, .gate .paper .errorlist { grid-column: 1 / -1; }
+.gate .paper .reason { margin-top: .4em; font-weight: 600; }
+.gate .paper label { margin-top: .7em; font-weight: 600; }
+.gate .paper input { padding: 0 !important; border: 0 !important; font-size: .95rem !important; }
+.gate ::file-selector-button { margin-right: .8em; padding: .6em 1em .45em; border: 1px solid #ffffff66; border-radius: 99px; background: #000; color: #fff; font: 600 .95rem/1.2 var(--font); cursor: pointer; }
+.gate ::file-selector-button:hover { background: #fff; color: #000; }
+.gate .paper img { width: 100%; margin-top: .5em; }
+.gate .paper ~ .hint { margin-top: 1.4em; }
+.gate .note span { display: block; }
+
+.gate dl { margin: 2em 0 0; border-bottom: 1px solid var(--line); }
 .gate dl div { display: flex; justify-content: space-between; gap: 1em; padding: .8em 0 .65em; border-top: 1px solid var(--line); }
 .gate dd { margin: 0; font-weight: 600; text-align: right; }
 

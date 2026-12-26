@@ -34,3 +34,26 @@ for (const box of document.querySelectorAll('input[type=password]')) {
   };
   box.before(show);
 }
+
+// Phone photos are often 5 MB. Making them small here saves minutes on a slow connection. The server checks them again.
+for (const input of document.querySelectorAll('input[type=file]')) {
+  const preview = Object.assign(document.createElement('img'), { alt: '' });
+  input.addEventListener('change', async () => {
+    preview.remove();
+    try {
+      const photo = await createImageBitmap(input.files[0], { imageOrientation: 'from-image' }); // turned upright
+      const scale = Math.min(1, 1600 / Math.max(photo.width, photo.height));
+      const canvas = Object.assign(document.createElement('canvas'), { width: photo.width * scale, height: photo.height * scale });
+      const pen = canvas.getContext('2d');
+      pen.fillStyle = '#fff';
+      pen.fillRect(0, 0, canvas.width, canvas.height);
+      pen.drawImage(photo, 0, 0, canvas.width, canvas.height);
+      const small = await new Promise(done => canvas.toBlob(done, 'image/jpeg', .85));
+      const files = new DataTransfer();
+      files.items.add(new File([small], 'photo.jpg', { type: 'image/jpeg' }));
+      input.files = files.files;
+      preview.src = URL.createObjectURL(small);
+      input.after(preview);
+    } catch { /* not a photo this browser can open: the server explains what is wrong */ }
+  });
+}

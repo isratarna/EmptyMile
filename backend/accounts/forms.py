@@ -4,8 +4,9 @@ from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 from django.utils.html import format_html
 
-from .models import User
+from .models import Paper, User
 from .phones import plain_digits
+from .photos import clean_photo
 
 
 def two_languages(bangla, english):
@@ -19,6 +20,18 @@ PUBLIC_ROLES = [
     (User.Role.DRIVER, two_languages("ট্রাক চালাই", User.Role.DRIVER.label)),
     (User.Role.HUB, two_languages("হাবে কাজ করি", User.Role.HUB.label)),
 ]
+
+PAPER_NAMES = {
+    Paper.Kind.NID: two_languages("জাতীয় পরিচয়পত্র, সামনের দিক", "NID card, front side"),
+    Paper.Kind.LICENCE: two_languages("ড্রাইভিং লাইসেন্স", "Driving licence"),
+    Paper.Kind.REGISTRATION: two_languages("ট্রাকের রেজিস্ট্রেশন", "Truck registration"),
+}
+PAPER_STATUSES = {
+    "missing": two_languages("দেওয়া হয়নি", "Not sent"),
+    "waiting": two_languages("অপেক্ষায়", "Waiting"),
+    "approved": two_languages("অনুমোদিত", "Approved"),
+    "rejected": two_languages("ফেরত এসেছে", "Rejected"),
+}
 
 
 class LoginForm(AuthenticationForm):
@@ -66,3 +79,20 @@ class NewPasswordForm(forms.Form):
 class SignupForm(NewPasswordForm):
     name = forms.CharField(max_length=100, widget=forms.TextInput(attrs={"autocomplete": "name", "autofocus": True}))
     role = forms.ChoiceField(choices=PUBLIC_ROLES, widget=forms.RadioSelect)
+
+
+class PhotoField(forms.FileField):
+    widget = forms.FileInput(attrs={"accept": "image/jpeg,image/png,image/webp"})
+
+    def to_python(self, data):
+        file = super().to_python(data)
+        return file and clean_photo(file)
+
+
+class PapersForm(forms.Form):
+    """One photo for each paper that is missing or was rejected."""
+
+    def __init__(self, kinds, *args):
+        super().__init__(*args)
+        for kind in kinds:
+            self.fields[kind] = PhotoField(label=PAPER_NAMES[kind])

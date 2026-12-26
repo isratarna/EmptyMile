@@ -299,7 +299,7 @@ flowchart LR
 
 These steps are for Windows and PowerShell. On Mac or Linux, use `python3` instead of `py`, and `.venv/bin/python` instead of `.venv\Scripts\python`.
 
-**1. Install Python and PostgreSQL** (only once). Any Python from 3.10 to 3.14 works.
+**1. Install Python and PostgreSQL** (only once). Any Python from 3.11 to 3.14 works.
 
 ```powershell
 winget install Python.Python.3.12
@@ -339,8 +339,9 @@ In `.env`, replace `YOUR_PASSWORD` with your PostgreSQL password. The `.env` fil
 |---|---|
 | http://localhost:8000/ | The landing page |
 | http://localhost:8000/signup/ | Sign up. `/login/` and `/reset/` are next to it |
-| http://localhost:8000/admin/ | The admin panel. Log in with the phone and password from `createsuperuser` |
-| http://localhost:8000/api/me/ | Who is logged in: name, phone and role. 403 when nobody is |
+| http://localhost:8000/account/ | Your account. New users send photos of their papers here |
+| http://localhost:8000/admin/ | The admin panel. Log in with the phone and password from `createsuperuser`. Under "Papers", approve or reject what users sent |
+| http://localhost:8000/api/me/ | Who is logged in: name, phone, role and whether their papers are approved. 403 when nobody is |
 | http://localhost:8000/api/health/ | `{"status": "ok", "database": "ok"}` when the server and the database both work |
 
 **Try sign up without WhatsApp.** Put `DEMO_MODE=True` in `.env` and start the server again. The fake numbers `01000000000` to `01000000099` now get the code `123456`, and nothing is sent. Real numbers never get `123456`.

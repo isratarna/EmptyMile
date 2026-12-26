@@ -1,13 +1,39 @@
 {% extends "accounts/base.html" %}
 {% load static %}
 {% block title %}My account{% endblock %}
-{% block stop %}stop-3{% endblock %}
-{% block truck %}{% static "landing/img/painted-truckfull.webp" %}{% endblock %}
+{# The truck waits, drives and arrives with the papers. #}
+{% block stop %}{% if approval == "approved" %}stop-3{% elif approval == "waiting" %}stop-2{% endif %}{% endblock %}
+{% block truck %}{% if approval == "approved" %}{% static "landing/img/painted-truckfull.webp" %}{% else %}{% static "landing/img/painted-truckempty.webp" %}{% endif %}{% endblock %}
 {% block heading %}স্বাগতম, {{ user.name }} <span lang="en">Welcome</span>{% endblock %}
 {% block content %}
+{% if papers %}
+<p class="note">{% if approval == "approved" %}আপনার কাগজ অনুমোদিত। সব কাজ করতে পারবেন। <span lang="en">Your papers are approved. You can use everything.</span>
+{% elif approval == "waiting" %}অ্যাডমিন আপনার কাগজ দেখছেন। পরে আবার আসুন। <span lang="en">An admin is checking your papers. Please come back later.</span>
+{% elif approval == "rejected" %}একটা কাগজ ফেরত এসেছে। কারণটা দেখে নতুন ছবি দিন। <span lang="en">A paper was rejected. Read why, and send a new photo.</span>
+{% else %}কাজ শুরু করতে কাগজের ছবি দিন। <span lang="en">Send photos of your papers to start.</span>{% endif %}</p>
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  {% for paper in papers %}
+  <section class="paper">
+    <h2>{{ paper.name }}</h2>
+    <p class="status">{{ paper.status }}</p>
+    {% if paper.reason %}<p class="reason">কারণ: {{ paper.reason }}</p>{% endif %}
+    {% if paper.field %}<label for="{{ paper.field.id_for_label }}">নতুন ছবি <span lang="en">New photo</span></label>
+    {{ paper.field }}
+    {{ paper.field.errors }}{% endif %}
+  </section>
+  {% endfor %}
+  {% if can_send %}
+  <p class="hint">আলোতে তুলুন। চার কোনা আর সব লেখা যেন পরিষ্কার দেখা যায়। শুধু অ্যাডমিন ছবিটা দেখবেন, আপনাকে যাচাই করতে।
+  <span lang="en">Use good light. All four corners and every letter must be clear. Only an admin sees the photo, to check who you are.</span></p>
+  <button class="main">কাগজ পাঠান <span lang="en">Send papers</span></button>
+  {% endif %}
+</form>
+{% endif %}
 <dl>
   <div><dt>মোবাইল নম্বর <span lang="en">Phone</span></dt><dd>{{ user.phone }}</dd></div>
   <div><dt>কাজ <span lang="en">Role</span></dt><dd>{{ role }}</dd></div>
 </dl>
-<form class="links" method="post" action="{% url "logout" %}">{% csrf_token %}<button>লগ আউট <span lang="en">Log out</span></button></form>
+<form class="links" method="post" action="{% url "logout" %}">{% csrf_token %}<button>লগ আউট <span lang="en">Log out</span></button>
+{% if user.is_staff %}<a href="{% url "admin:index" %}">অ্যাডমিন প্যানেল <span lang="en">Admin panel</span></a>{% endif %}</form>
 {% endblock %}

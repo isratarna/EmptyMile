@@ -6,12 +6,22 @@ from django.contrib.auth.decorators import login_required
 from django.db import IntegrityError, transaction
 from django.shortcuts import redirect, render
 from django.utils import timezone
-from rest_framework.decorators import api_view
+from rest_framework.decorators import api_view, permission_classes
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
 from .codes import check_code, send_code, wait_left
-from .forms import PUBLIC_ROLES, CodeForm, NewPasswordForm, PhoneForm, SignupForm
-from .models import PhoneCode, User
+from .forms import (
+    PAPER_NAMES,
+    PAPER_STATUSES,
+    PUBLIC_ROLES,
+    CodeForm,
+    NewPasswordForm,
+    PapersForm,
+    PhoneForm,
+    SignupForm,
+)
+from .models import Paper, PhoneCode, User
 
 LAST_STEP = {"signup": "signup-details", "reset": "reset-password"}
 PROOF_SECONDS = 10 * 60
@@ -102,11 +112,37 @@ def reset_password(request):
 
 @login_required
 def account(request):
-    role = dict(PUBLIC_ROLES).get(request.user.role, request.user.get_role_display())
-    return render(request, "accounts/account.html", {"role": role})
+    """Who you are, the state of your papers, and a form for the ones that are missing or were rejected."""
+    user = request.user
+    sent = {paper.kind: paper for paper in user.papers.defer("photo")}
+    to_send = [kind for kind in user.needed_papers if kind not in sent or sent[kind].status == Paper.Status.REJECTED]
+    form = PapersForm(to_send, request.POST or None, request.FILES or None)
+    if form.is_valid():
+        with transaction.atomic():
+            for kind, photo in form.cleaned_data.items():
+                user.papers.filter(kind=kind, status=Paper.Status.REJECTED).delete()
+                user.papers.get_or_create(kind=kind, defaults={"photo": photo})  # never replaces an approved one
+        return redirect("account")
+    papers = [
+        {
+            "name": PAPER_NAMES[kind],
+            "status": PAPER_STATUSES[sent[kind].status if kind in sent else "missing"],
+            "reason": sent[kind].reason if kind in sent else "",
+            "field": form[kind] if kind in to_send else None,
+        }
+        for kind in user.needed_papers
+    ]
+    role = dict(PUBLIC_ROLES).get(user.role, user.get_role_display())
+    return render(
+        request,
+        "accounts/account.html",
+        {"role": role, "approval": user.approval, "papers": papers, "can_send": bool(to_send)},
+    )
 
 
 @api_view()
+@permission_classes([IsAuthenticated])
 def me(request):
     """Who is logged in? The app asks this first, to choose the menu. 403 means nobody."""
-    return Response({"name": request.user.name, "phone": request.user.phone, "role": request.user.role})
+    user = request.user
+    return Response({"name": user.name, "phone": user.phone, "role": user.role, "approval": user.approval})

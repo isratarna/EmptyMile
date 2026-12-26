@@ -47,6 +47,20 @@ class User(AbstractBaseUser, PermissionsMixin):
     def get_short_name(self):
         return self.name
 
+    @property
+    def needed_papers(self):
+        if self.role == self.Role.ADMIN:
+            return []
+        extra = {self.Role.DRIVER: [Paper.Kind.LICENCE], self.Role.OWNER: [Paper.Kind.REGISTRATION]}
+        return [Paper.Kind.NID, *extra.get(self.role, [])]
+
+    @property
+    def approval(self):
+        """missing, rejected, waiting or approved. Worked out from the papers, so it can never disagree with them."""
+        sent = dict(self.papers.values_list("kind", "status"))
+        found = {sent.get(kind, "missing") for kind in self.needed_papers}
+        return next((status for status in ("missing", "rejected", "waiting") if status in found), "approved")
+
 
 class PhoneCode(models.Model):
     """The last one-time code sent to a phone. One row per phone, so locking it stops two requests at once."""
@@ -57,3 +71,32 @@ class PhoneCode(models.Model):
     tries = models.PositiveSmallIntegerField(default=0)
     hour_started = models.DateTimeField()
     sends = models.PositiveSmallIntegerField("codes sent in that hour", default=0)
+
+
+# shortcut: photos are kept in the database, so they have no web address and go away with their user.
+# Move them to private file storage if the database gets too big to back up every day.
+class Paper(models.Model):
+    """A photo of one paper. A new photo is a new row, so an admin can never approve a photo they have not seen."""
+
+    class Kind(models.TextChoices):
+        NID = "nid", "NID card"
+        LICENCE = "licence", "Driving licence"
+        REGISTRATION = "registration", "Truck registration"
+
+    class Status(models.TextChoices):
+        WAITING = "waiting", "Waiting"
+        APPROVED = "approved", "Approved"
+        REJECTED = "rejected", "Rejected"
+
+    user = models.ForeignKey(User, models.CASCADE, related_name="papers")
+    kind = models.CharField("paper", max_length=20, choices=Kind)
+    photo = models.BinaryField()
+    status = models.CharField(max_length=10, choices=Status, default=Status.WAITING)
+    reason = models.CharField(max_length=200, blank=True)
+    sent_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["user", "kind"], name="one_paper_of_each_kind")]
+
+    def __str__(self):
+        return f"{self.get_kind_display()} of {self.user}"

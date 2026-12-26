@@ -145,7 +145,7 @@ class PageTests(TestCase):
                 self.assertRedirects(self.prove("signup", phone), "/signup/details/")
                 done = self.client.post("/signup/details/", {"name": "Salma", "role": role, "password": PASSWORD})
                 self.assertRedirects(done, "/account/")
-                self.assertEqual(self.client.get("/api/me/").json(), {"name": "Salma", "phone": phone, "role": role})
+                self.assertEqual(self.client.get("/api/me/").json(), {"name": "Salma", "phone": phone, "role": role, "approval": "missing"})
                 self.assertRedirects(self.client.post("/logout/"), "/login/")
                 self.assertEqual(self.client.get("/api/me/").status_code, 403)
                 back = self.client.post("/login/", {"username": f"+88{phone}", "password": PASSWORD})
